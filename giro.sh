@@ -55,6 +55,7 @@ python "$QUI/stazione.py" --out "$NUOVO" >> "$REG" 2>&1 || true
 python "$QUI/notifiche.py" --nuovo "$NUOVO" --precedente "$PUB" >> "$REG" 2>&1 || echo "ATTENZIONE: notifiche non riuscite" >> "$REG"
 
 cp "$QUI/pagina/index.html" "$NUOVO/index.html"
+cp "$QUI/pagina/mappa.html" "$NUOVO/mappa.html"
 cp "$QUI/pagina/radar3d.js" "$NUOVO/radar3d.js"
 cp "$QUI/pagina/gif.js" "$NUOVO/gif.js"
 cp "$DATI/diagnosi.json" "$NUOVO/" 2>/dev/null || true

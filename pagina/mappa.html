@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radar live · Meteo Nerola</title>
+<!--
+  RADAR LIVE (30 novembre 2026): la pioggia su una mappa vera a tutto schermo, come i grandi siti di radar.
+  - mappa scura (o chiara / satellite) che si sposta e ingrandisce da Italia fino al paese
+  - pioggia osservata dalle ultime 2 ore e prevista per le prossime 6, animazione fluida (dissolvenza breve
+    solo nel passaggio tra uno scatto e l'altro, niente immagini mezze trasparenti sovrapposte)
+  - nubi dal satellite, fulmini, pioggia caduta (1-24 ore)
+  - tocca un punto (o "dove sono") per sapere se e quando piovera' li'
+  Usa gli stessi dati della pagina classica (indice.json, satellite.json, griglia.bin).
+  Le immagini sono a latitudine lineare: vengono disegnate sulla mappa (Mercatore) a strisce sottili, senza deformazioni.
+-->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+  :root { --vetro: rgba(14, 20, 31, .78); --bordo: rgba(255, 255, 255, .12); --testo: #eef3f8; --tenue: #9fb0c3;
+          --blu: #3d8bfd; --oss: #3d8bfd; --prev: #f59f00; --ok: #2fb36d; --att: #f59f00; --all: #f03e3e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0b1018; color: var(--testo); font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #scena { position: relative; width: 100%; height: 640px; overflow: hidden; border-radius: 16px; background: #0b1018; }
+  #carta { position: absolute; inset: 0; background: #0b1018; }
+  .leaflet-container { font: inherit; background: #0b1018; }
+  .leaflet-control-attribution { background: rgba(10, 14, 22, .55) !important; color: #8a99ab !important; font-size: 10px; }
+  .leaflet-control-attribution a { color: #a9b8ca !important; }
+  .vetro { background: var(--vetro); backdrop-filter: blur(10px) saturate(140%); -webkit-backdrop-filter: blur(10px) saturate(140%);
+           border: 1px solid var(--bordo); border-radius: 14px; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
+  /* in alto a sinistra: ora grande */
+  #orologio { position: absolute; left: 12px; top: 12px; z-index: 600; padding: 10px 14px; min-width: 170px; pointer-events: none; }
+  #orologio .ora { font-size: 30px; font-weight: 800; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+  #orologio .giorno { color: var(--tenue); font-size: 12.5px; margin-top: 2px; }
+  #orologio .stato { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 99px; font-size: 11px; font-weight: 800; letter-spacing: .6px; }
+  .stato.oss { background: rgba(61, 139, 253, .22); color: #9cc4ff; border: 1px solid rgba(61, 139, 253, .5); }
+  .stato.prev { background: rgba(245, 159, 0, .2); color: #ffd28a; border: 1px solid rgba(245, 159, 0, .55); }
+  .stato.acc { background: rgba(47, 179, 109, .2); color: #9fe6bf; border: 1px solid rgba(47, 179, 109, .5); }
+  /* in alto a destra: strati */
+  #strati { position: absolute; right: 12px; top: 12px; z-index: 600; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  #strati button, #fondi button, #accumuli button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 7px 10px;
+         border-radius: 10px; font-weight: 600; font-size: 13px; color: var(--tenue); white-space: nowrap; }
+  #strati button:hover, #fondi button:hover, #accumuli button:hover { background: rgba(255, 255, 255, .07); color: var(--testo); }
+  #strati button[aria-pressed="true"], #fondi button[aria-pressed="true"], #accumuli button[aria-pressed="true"] { background: rgba(61, 139, 253, .22); color: #fff; }
+  #strati hr { border: 0; border-top: 1px solid var(--bordo); margin: 3px 4px; }
+  #fondi, #accumuli { display: none; flex-direction: column; gap: 2px; }
+  #strati.aperto #fondi, #strati.aperto #accumuli { display: flex; }
+  .piccolo { font-size: 10.5px; color: var(--tenue); text-transform: uppercase; letter-spacing: .7px; padding: 4px 10px 0; font-weight: 700; }
+  /* bottoni rotondi */
+  #tasti { position: absolute; right: 12px; bottom: 132px; z-index: 600; display: flex; flex-direction: column; gap: 8px; }
+  .tondo { all: unset; cursor: pointer; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; }
+  .tondo:hover { filter: brightness(1.25); }
+  /* scheda di Nerola */
+  #nerola { position: absolute; left: 12px; top: 120px; z-index: 590; padding: 10px 12px; width: 250px; font-size: 13px; }
+  #nerola h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: .4px; display: flex; align-items: center; gap: 6px; }
+  #nerola .riga { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; }
+  #nerola .pallino { flex: 0 0 9px; height: 9px; border-radius: 50%; margin-top: 4px; }
+  #nerola canvas { width: 100%; height: 54px; margin-top: 6px; }
+  #nerola .chiudi { all: unset; cursor: pointer; margin-left: auto; color: var(--tenue); font-size: 16px; }
+  /* in basso: linea del tempo */
+  #tempo { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 600; padding: 10px 12px 8px; }
+  #tempo .su { display: flex; align-items: center; gap: 10px; }
+  #gioca { all: unset; cursor: pointer; flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--blu); display: grid; place-items: center;
+           box-shadow: 0 4px 14px rgba(61, 139, 253, .45); }
+  #gioca svg { width: 18px; height: 18px; fill: #fff; }
+  #barra { position: relative; flex: 1; height: 44px; cursor: pointer; touch-action: none; }
+  #barra .pista { position: absolute; left: 0; right: 0; top: 18px; height: 8px; border-radius: 99px; overflow: hidden; display: flex; }
+  #barra .pista i { display: block; height: 100%; }
+  #barra .tacca { position: absolute; top: 30px; font-size: 10.5px; color: var(--tenue); transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #barra .adesso { position: absolute; top: 10px; width: 2px; height: 24px; background: #fff; border-radius: 2px; transform: translateX(-1px); }
+  #barra .adesso b { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-size: 9.5px; letter-spacing: .6px; color: #fff; }
+  #barra .pomello { position: absolute; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transform: translateX(-10px);
+                    box-shadow: 0 0 0 4px rgba(61, 139, 253, .45), 0 2px 8px rgba(0, 0, 0, .5); }
+  #legenda { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 10.5px; color: var(--tenue); }
+  #legenda .scala { flex: 1; height: 7px; border-radius: 99px; }
+  #legenda .vel { margin-left: auto; display: flex; gap: 2px; }
+  #legenda .vel button { all: unset; cursor: pointer; padding: 1px 7px; border-radius: 99px; font-weight: 700; }
+  #legenda .vel button[aria-pressed="true"] { background: rgba(255, 255, 255, .15); color: #fff; }
+  #firma { position: absolute; left: 14px; bottom: 112px; z-index: 590; font-weight: 800; font-size: 12px; color: rgba(255, 255, 255, .55);
+           text-shadow: 0 1px 3px rgba(0, 0, 0, .8); pointer-events: none; letter-spacing: .3px; }
+  #avviso { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 650; padding: 8px 14px; display: none; font-weight: 600; }
+  .leaflet-popup-content-wrapper { background: #121a27; color: var(--testo); border: 1px solid var(--bordo); border-radius: 14px; }
+  .leaflet-popup-tip { background: #121a27; }
+  .leaflet-popup-content { margin: 12px 14px; }
+  .leaflet-popup-content canvas { width: 100%; height: 70px; margin-top: 6px; }
+  .leaflet-container a.leaflet-popup-close-button { color: #9fb0c3; }
+  .leaflet-control-zoom { border: 1px solid var(--bordo) !important; border-radius: 12px !important; overflow: hidden; }
+  .leaflet-control-zoom a { background: var(--vetro) !important; color: #fff !important; border-color: var(--bordo) !important; }
+  @media (max-width: 640px) {
+    #orologio { min-width: 0; padding: 8px 11px; } #orologio .ora { font-size: 24px; }
+    #nerola { top: auto; bottom: 132px; width: calc(100% - 80px); }
+    #nerola.ridotta { display: none; }
+    #strati button span.t { display: none; }
+    #firma { display: none; }
+    .leaflet-control-zoom { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="scena">
+  <div id="carta" aria-label="Mappa del radar"></div>
+
+  <div id="orologio" class="vetro" aria-live="polite">
+    <div class="ora" id="o-ora">--:--</div>
+    <div class="giorno" id="o-giorno">caricamento…</div>
+    <span class="stato oss" id="o-stato">RADAR</span>
+  </div>
+
+  <div id="nerola" class="vetro">
+    <h3>📍 Nerola adesso <button class="chiudi" id="n-chiudi" aria-label="Chiudi">×</button></h3>
+    <div id="n-righe"></div>
+    <canvas id="n-grafico" width="500" height="108" aria-label="Pioggia e nubi previste a Nerola nelle prossime 6 ore"></canvas>
+  </div>
+
+  <div id="strati" class="vetro">
+    <button data-strato="pioggia" aria-pressed="true" title="Pioggia dal radar">🌧️ <span class="t">Pioggia</span></button>
+    <button data-strato="nubi" aria-pressed="false" title="Nubi dal satellite">☁️ <span class="t">Nubi</span></button>
+    <button data-strato="fulmini" aria-pressed="true" title="Fulmini dell'ultima ora">⚡ <span class="t">Fulmini</span></button>
+    <button id="altro" aria-expanded="false" title="Fondo e pioggia caduta">⚙️ <span class="t">Altro</span></button>
+    <div id="fondi">
+      <hr><div class="piccolo">Mappa</div>
+      <button data-fondo="scuro" aria-pressed="true">🌑 Scura</button>
+      <button data-fondo="chiaro" aria-pressed="false">🌕 Chiara</button>
+      <button data-fondo="foto" aria-pressed="false">🛰️ Satellite</button>
+    </div>
+    <div id="accumuli">
+      <hr><div class="piccolo">Pioggia caduta</div>
+      <button data-acc="" aria-pressed="true">▶ Animazione</button>
+    </div>
+  </div>
+
+  <div id="tasti">
+    <button class="tondo vetro" id="dove" title="Dove sono: pioggia qui" aria-label="Dove sono">📍</button>
+    <button class="tondo vetro" id="schermo" title="Schermo intero" aria-label="Schermo intero">⛶</button>
+  </div>
+
+  <div id="firma">meteonerola.it</div>
+  <div id="avviso" class="vetro"></div>
+
+  <div id="tempo" class="vetro">
+    <div class="su">
+      <button id="gioca" aria-label="Avvia o ferma l'animazione"><svg viewBox="0 0 24 24" id="icona"><path d="M7 4l13 8-13 8z"/></svg></button>
+      <div id="barra" role="slider" aria-label="Ora mostrata" tabindex="0">
+        <div class="pista" id="pista"></div>
+        <div id="tacche"></div>
+        <div class="adesso" id="adesso"><b>ORA</b></div>
+        <div class="pomello" id="pomello"></div>
+      </div>
+    </div>
+    <div id="legenda">
+      <span>debole</span><div class="scala" id="scala"></div><span>forte</span>
+      <div class="vel" role="group" aria-label="Velocità">
+        <button data-vel="0.6">lento</button><button data-vel="1" aria-pressed="true">normale</button><button data-vel="1.8">veloce</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const NEROLA = [42.1607, 12.7856];
+  const PUNTI = ["nord", "nord-est", "est", "sud-est", "sud", "sud-ovest", "ovest", "nord-ovest"];
+  const S = { radar: null, sat: null, griglia: null, versione: "" };
+  const V = { pioggia: true, nubi: false, fulmini: true, fondo: "scuro", acc: "", passi: [], pos: 0, gioca: false, vel: 1, iAdesso: 0 };
+
+  const data = (iso) => new Date(iso.length <= 17 ? iso.replace("Z", ":00Z") : iso);
+  const ora = (d) => d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+  const giorno = (d) => d.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Rome" });
+
+  // ---------------------------------------------------------------- altezza: quasi tutto lo schermo
+  function altezza() {
+    let h = 640;
+    try { if (window.parent && window.parent !== window) h = window.parent.innerHeight - 110; else h = window.innerHeight; } catch (e) { h = window.innerHeight; }
+    if (document.fullscreenElement) h = window.innerHeight;
+    $("scena").style.height = Math.max(460, Math.min(h, 1100)) + "px";
+    if (V.carta) V.carta.invalidateSize();
+  }
+  altezza(); window.addEventListener("resize", altezza);
+  try { window.parent.addEventListener("resize", altezza); } catch (e) {}
+
+  // ---------------------------------------------------------------- immagini
+  const imm = {};
+  function img(src) {
+    if (!src) return null;
+    if (!imm[src]) { const im = new Image(); im.decoding = "async"; im.onload = ridisegna; im.src = src + "?v=" + encodeURIComponent(S.versione); imm[src] = im; }
+    return imm[src];
+  }
+  const pronta = (im) => im && im.complete && im.naturalWidth > 0;
+
+  // ---------------------------------------------------------------- mappa
+  const FONDI = {
+    scuro: [["https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, attribution: "© OpenStreetMap, © CARTO" }],
+            ["https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, pane: "nomi" }]],
+    chiaro: [["https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, attribution: "© OpenStreetMap, © CARTO" }],
+             ["https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, pane: "nomi" }]],
+    foto: [["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Foto © Esri, Maxar, Earthstar Geographics" }],
+           ["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, pane: "nomi" }]]
+  };
+  function creaCarta() {
+    const c = L.map("carta", { zoomControl: true, zoomSnap: 0.25, minZoom: 5, maxZoom: 13, worldCopyJump: false,
+                               maxBounds: [[33, 2], [50, 24]], attributionControl: true });
+    c.zoomControl.setPosition("bottomright");
+    c.createPane("nomi").style.zIndex = 460; c.getPane("nomi").style.pointerEvents = "none";
+    c.setView(NEROLA, 9);
+    c.attributionControl.addAttribution("Radar © Protezione Civile (Radar-DPC) · satellite © EUMETSAT · elaborazione meteonerola.it");
+    // tela sopra la mappa: pioggia, nubi e fulmini
+    const tela = L.DomUtil.create("canvas", "leaflet-zoom-hide");
+    tela.style.pointerEvents = "none";
+    c.getPanes().overlayPane.appendChild(tela);
+    V.carta = c; V.tela = tela;
+    const ripos = () => {
+      const s = c.getSize(), dpr = window.devicePixelRatio || 1;
+      tela.width = Math.round(s.x * dpr); tela.height = Math.round(s.y * dpr);
+      tela.style.width = s.x + "px"; tela.style.height = s.y + "px";
+      L.DomUtil.setPosition(tela, c.containerPointToLayerPoint([0, 0]));
+      ridisegna();
+    };
+    c.on("move zoomend resize viewreset", ripos);
+    c.on("click", (e) => chiedi(e.latlng));
+    setTimeout(ripos, 0);
+    scegliFondo(V.fondo);
+  }
+  function scegliFondo(n) {
+    V.fondo = n;
+    if (V.strFondo) V.strFondo.forEach((l) => V.carta.removeLayer(l));
+    V.strFondo = FONDI[n].map(([u, o]) => L.tileLayer(u, o).addTo(V.carta));
+    document.querySelectorAll("[data-fondo]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.fondo === n));
+  }
+
+  // un'immagine a latitudine lineare disegnata sul Mercatore a strisce sottili
+  function sullaCarta(ctx, im, q, alfa) {
+    if (!pronta(im) || alfa <= 0.002) return;
+    const c = V.carta, W = im.naturalWidth, H = im.naturalHeight, dpr = window.devicePixelRatio || 1;
+    const px = (v) => Math.round(v * dpr) / dpr;
+    const x0 = px(c.latLngToContainerPoint([q[3], q[0]]).x), x1 = px(c.latLngToContainerPoint([q[3], q[1]]).x);
+    const sz = c.getSize();
+    let yA = px(c.latLngToContainerPoint([q[3], q[0]]).y);
+    const yFine = c.latLngToContainerPoint([q[2], q[0]]).y;
+    if (x1 < 0 || x0 > sz.x || yFine < 0 || yA > sz.y) return;           // fuori dallo schermo
+    const N = Math.max(24, Math.min(160, Math.round((yFine - yA) / 6)));
+    ctx.globalAlpha = alfa;
+    for (let s = 0; s < N; s++) {
+      const latB = q[3] - (s + 1) / N * (q[3] - q[2]), yB = px(c.latLngToContainerPoint([latB, q[0]]).y);
+      if (yB > yA && yB > 0 && yA < sz.y) ctx.drawImage(im, 0, s * H / N, W, H / N, x0, yA, x1 - x0, yB - yA);
+      yA = yB;
+    }
+  }
+
+  // ---------------------------------------------------------------- passi del tempo
+  function vicino(elenco, t, toll) {
+    let best = null, d = 1e15;
+    (elenco || []).forEach((f) => { const x = Math.abs(data(f.ora) - t); if (x < d) { d = x; best = f; } });
+    return d <= toll ? best : null;
+  }
+  function zoneDaMostrare() {
+    const z = V.carta ? V.carta.getZoom() : 9;
+    return z < 8 ? ["italia", "lazio"] : z < 10 ? ["italia", "lazio", "sabina"] : ["lazio", "sabina"];
+  }
+  function sorgenti(zona, t, m) {
+    const zr = S.radar.zone[zona]; if (!zr) return null;
+    const zs = S.sat && S.sat.zone[zona], base = zona + "/";
+    const r = m <= 0 ? vicino(zr.radar, t, 3 * 60000) : vicino(zr.previsione, t, 3 * 60000);
+    let nubi = null;
+    if (zs) {
+      const ult = zs.nubi.length ? data(zs.nubi[zs.nubi.length - 1].ora) : null;
+      const n = ult && t <= new Date(ult.getTime() + 5 * 60000) ? vicino(zs.nubi, t, 6 * 60000) : vicino(zs.nubiprev, t, 6 * 60000);
+      nubi = n ? base + n.file : null;
+    }
+    return { pioggia: r ? base + r.file : null, nubi };
+  }
+  function costruisci() {
+    const t0 = data(S.radar.t0), passi = [];
+    for (let m = -120; m <= 360; m += 10) {
+      const t = new Date(t0.getTime() + m * 60000), z = {};
+      ["italia", "lazio", "sabina"].forEach((zn) => { z[zn] = sorgenti(zn, t, m); });
+      if (!z.lazio || (!z.lazio.pioggia && !(z.italia && z.italia.pioggia))) continue;
+      passi.push({ t, m, z, tipo: m <= 0 ? "oss" : "prev" });
+    }
+    V.passi = passi;
+    V.iAdesso = Math.max(0, passi.findIndex((p) => p.m === 0));
+    if (passi[V.iAdesso] && passi[V.iAdesso].m !== 0) { let k = 0; passi.forEach((p, i) => { if (p.tipo === "oss") k = i; }); V.iAdesso = k; }
+    V.pos = V.iAdesso;
+    // si caricano prima gli scatti vicini ad adesso
+    passi.map((p, k) => [p, k]).sort((a, b) => Math.abs(a[1] - V.iAdesso) - Math.abs(b[1] - V.iAdesso)).forEach(([p]) => {
+      ["italia", "lazio", "sabina"].forEach((zn) => { const s = p.z[zn]; if (s) { img(s.pioggia); } });
+    });
+    disegnaBarra();
+  }
+
+  // ---------------------------------------------------------------- disegno
+  let chiesto = false;
+  function ridisegna() { if (!chiesto) { chiesto = true; requestAnimationFrame(() => { chiesto = false; disegna(); }); } }
+  // lo scatto resta fermo e solo nell'ultimo tratto si dissolve nel successivo, disegnato sopra quello vecchio ancora pieno
+  const dissolvi = (f) => { const x = Math.max(0, Math.min(1, (f - 0.7) / 0.3)); return x * x * (3 - 2 * x); };
+  const ultime = {};
+  function strato(ctx, chiave, srcA, srcB, f, q) {
+    const a = img(srcA), b = img(srcB), fe = dissolvi(f);
+    let base = pronta(a) ? a : (srcA && ultime[chiave] && pronta(ultime[chiave]) ? ultime[chiave] : null);
+    if (base) { sullaCarta(ctx, base, q, 1); ultime[chiave] = base; }
+    if (srcB && srcB !== srcA && fe > 0.002 && pronta(b)) { sullaCarta(ctx, b, q, fe); if (fe > 0.5) ultime[chiave] = b; }
+  }
+  function disegna() {
+    if (!V.carta || !V.tela || !S.radar) return;
+    const ctx = V.tela.getContext("2d"), dpr = window.devicePixelRatio || 1;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, V.tela.width, V.tela.height); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    const zone = zoneDaMostrare();
+    if (V.acc) {
+      const p = (S.radar.accumuli.prodotti || []).find((x) => x.tipo === V.acc);
+      if (p) zone.forEach((zn) => { const f = p.file && p.file[zn], q = S.radar.zone[zn] && S.radar.zone[zn].riquadro; if (f && q) sullaCarta(ctx, img(zn + "/" + f), q, 0.92); });
+      ctx.globalAlpha = 1; stella(ctx); return;
+    }
+    const k = Math.floor(V.pos), f = V.pos - k, A = V.passi[k], B = V.passi[Math.min(k + 1, V.passi.length - 1)];
+    if (!A) return;
+    zone.forEach((zn) => {
+      const a = A.z[zn], b = B.z[zn], q = S.radar.zone[zn] && S.radar.zone[zn].riquadro;
+      if (!a || !q) return;
+      if (V.nubi && a.nubi) strato(ctx, "n" + zn, a.nubi, b && b.nubi, f, q);
+      if (V.pioggia && a.pioggia) strato(ctx, "p" + zn, a.pioggia, b && b.pioggia, f, q);
+    });
+    ctx.globalAlpha = 1;
+    if (V.fulmini && S.sat && S.sat.fulmini) {
+      const t = new Date(A.t.getTime() + f * 10 * 60000);
+      S.sat.fulmini.forEach((fl) => {
+        const eta = (t - data(fl.ora)) / 60000; if (eta < 0 || eta > 60) return;
+        const p = V.carta.latLngToContainerPoint([fl.lat, fl.lon]);
+        ctx.globalAlpha = eta <= 30 ? 1 : Math.max(0.35, 1 - (eta - 30) / 40);
+        fulmine(ctx, p.x, p.y, eta <= 10 ? 9 : 7, eta <= 10 ? "#fff36b" : eta <= 30 ? "#ff9a1f" : "#e8533f");
+      });
+      ctx.globalAlpha = 1;
+    }
+    stella(ctx);
+    aggiornaOrologio(A, f);
+  }
+  function fulmine(ctx, x, y, r, col) {
+    ctx.beginPath(); ctx.moveTo(x - 0.3 * r, y - r); ctx.lineTo(x + 0.6 * r, y - r); ctx.lineTo(x + 0.1 * r, y - 0.1 * r);
+    ctx.lineTo(x + 0.6 * r, y - 0.1 * r); ctx.lineTo(x - 0.4 * r, y + r * 1.1); ctx.lineTo(x - 0.05 * r, y + 0.15 * r); ctx.lineTo(x - 0.55 * r, y + 0.15 * r); ctx.closePath();
+    ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = "#111"; ctx.stroke();
+  }
+  function stella(ctx) {
+    const n = V.carta.latLngToContainerPoint(NEROLA);
+    ctx.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 3.4 : 8, a = -Math.PI / 2 + k * Math.PI / 5; ctx.lineTo(n.x + r * Math.cos(a), n.y + r * Math.sin(a)); }
+    ctx.closePath(); ctx.fillStyle = "#ff3b3b"; ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = "#fff"; ctx.stroke();
+    if (V.dove) {
+      const p = V.carta.latLngToContainerPoint(V.dove);
+      ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, 7); ctx.fillStyle = "#3d8bfd"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#fff"; ctx.stroke();
+    }
+  }
+
+  // ---------------------------------------------------------------- orologio e barra
+  function aggiornaOrologio(A, f) {
+    if (V.acc) return;
+    const t = new Date(A.t.getTime() + Math.round(f) * 10 * 60000);
+    $("o-ora").textContent = ora(t);
+    $("o-giorno").textContent = giorno(t);
+    const m = A.m + (f > 0.5 ? 10 : 0), st = $("o-stato");
+    if (m <= 0) { st.className = "stato oss"; st.textContent = m === 0 ? "RADAR · ADESSO" : "RADAR · " + Math.abs(m) + " MIN FA"; }
+    else { st.className = "stato prev"; st.textContent = "PREVISIONE · +" + (m < 60 ? m + " MIN" : (m / 60).toFixed(m % 60 ? 1 : 0).replace(".", ",") + " ORE"); }
+    posizionaPomello();
+  }
+  function disegnaBarra() {
+    const n = V.passi.length; if (!n) return;
+    const pos = (k) => (n === 1 ? 50 : (k / (n - 1)) * 100);
+    const iA = V.iAdesso;
+    $("pista").innerHTML = '<i style="width:' + pos(iA) + '%;background:linear-gradient(90deg,rgba(61,139,253,.25),rgba(61,139,253,.85))"></i>' +
+                           '<i style="flex:1;background:linear-gradient(90deg,rgba(245,159,0,.85),rgba(245,159,0,.25))"></i>';
+    $("adesso").style.left = pos(iA) + "%";
+    let h = "";
+    V.passi.forEach((p, k) => { if (p.m % 60 === 0 && p.m !== 0 && Math.abs(k - iA) > 1) h += '<span class="tacca" style="left:' + pos(k) + '%">' + (p.m > 0 ? "+" : "") + p.m / 60 + "h</span>"; });
+    $("tacche").innerHTML = h;
+    posizionaPomello();
+  }
+  function posizionaPomello() { const n = V.passi.length; $("pomello").style.left = (n > 1 ? (V.pos / (n - 1)) * 100 : 50) + "%"; }
+  function vaiA(clientX) {
+    const r = $("barra").getBoundingClientRect(), n = V.passi.length;
+    V.pos = Math.round(Math.max(0, Math.min(1, (clientX - r.left) / r.width)) * (n - 1));
+    ridisegna();
+  }
+  (() => {
+    const b = $("barra"); let giu = false;
+    b.addEventListener("pointerdown", (e) => { giu = true; b.setPointerCapture(e.pointerId); ferma(); vaiA(e.clientX); });
+    b.addEventListener("pointermove", (e) => { if (giu) vaiA(e.clientX); });
+    b.addEventListener("pointerup", () => { giu = false; });
+    b.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { ferma(); V.pos = Math.min(V.passi.length - 1, Math.round(V.pos) + 1); ridisegna(); }
+      if (e.key === "ArrowLeft") { ferma(); V.pos = Math.max(0, Math.round(V.pos) - 1); ridisegna(); }
+    });
+  })();
+
+  // animazione: ogni scatto resta ~0,45 s (a velocita' normale), una pausa piu' lunga su "adesso" e alla fine
+  let ultimo = 0, sosta = 0;
+  function passo(ts) {
+    if (!V.gioca) return;
+    const dt = ultimo ? Math.min(100, ts - ultimo) : 16; ultimo = ts;
+    const fine = V.passi.length - 1;
+    if (sosta > 0) { sosta -= dt; if (sosta <= 0 && V.pos >= fine) V.pos = 0; }
+    else {
+      const prima = Math.floor(V.pos);
+      V.pos += dt / 450 * V.vel;
+      if (Math.floor(V.pos) !== prima && Math.floor(V.pos) === V.iAdesso) { V.pos = V.iAdesso; sosta = 900; }
+      if (V.pos >= fine) { V.pos = fine; sosta = 1600; }
+    }
+    disegna();
+    requestAnimationFrame(passo);
+  }
+  function avvia() { if (V.acc) scegliAcc(""); V.gioca = true; ultimo = 0; $("icona").innerHTML = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'; requestAnimationFrame(passo); }
+  function ferma() { V.gioca = false; $("icona").innerHTML = '<path d="M7 4l13 8-13 8z"/>'; }
+  $("gioca").onclick = () => (V.gioca ? ferma() : avvia());
+  document.querySelectorAll("[data-vel]").forEach((b) => b.onclick = () => {
+    V.vel = +b.dataset.vel; document.querySelectorAll("[data-vel]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  });
+
+  // ---------------------------------------------------------------- comandi
+  document.querySelectorAll("[data-strato]").forEach((b) => b.onclick = () => {
+    const s = b.dataset.strato; V[s] = !V[s]; b.setAttribute("aria-pressed", V[s]);
+    if (s === "nubi" && V.nubi) V.passi.forEach((p) => Object.values(p.z).forEach((z) => z && img(z.nubi)));
+    ridisegna();
+  });
+  document.querySelectorAll("[data-fondo]").forEach((b) => b.onclick = () => { scegliFondo(b.dataset.fondo); });
+  $("altro").onclick = () => { const s = $("strati"), a = !s.classList.contains("aperto"); s.classList.toggle("aperto", a); $("altro").setAttribute("aria-expanded", a); };
+  function pulsantiAccumuli() {
+    const box = $("accumuli"), pr = (S.radar.accumuli && S.radar.accumuli.prodotti) || [];
+    box.querySelectorAll("[data-acc]:not([data-acc=''])").forEach((x) => x.remove());
+    const visti = new Set();
+    pr.forEach((p) => {
+      if (visti.has(p.ore)) return; visti.add(p.ore);
+      const b = document.createElement("button"); b.dataset.acc = p.tipo; b.setAttribute("aria-pressed", V.acc === p.tipo);
+      b.textContent = "💧 Ultime " + p.ore + (p.ore === 1 ? " ora" : " ore"); b.onclick = () => scegliAcc(p.tipo); box.appendChild(b);
+    });
+    box.querySelector("[data-acc='']").onclick = () => { scegliAcc(""); avvia(); };
+  }
+  function scegliAcc(tipo) {
+    V.acc = tipo; if (tipo) ferma();
+    document.querySelectorAll("[data-acc]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.acc === tipo));
+    $("tempo").style.opacity = tipo ? 0.45 : 1;
+    if (tipo) {
+      const p = S.radar.accumuli.prodotti.find((x) => x.tipo === tipo), t = data(p.ora);
+      $("o-ora").textContent = p.ore + (p.ore === 1 ? " ora" : " ore");
+      $("o-giorno").textContent = "pioggia caduta fino alle " + ora(t);
+      $("o-stato").className = "stato acc"; $("o-stato").textContent = "PIOGGIA CADUTA";
+      scalaAccumuli();
+    } else scalaPioggia();
+    ridisegna();
+  }
+  function scalaPioggia() {
+    const sc = S.radar.scala || []; if (!sc.length) return;
+    $("scala").style.background = "linear-gradient(90deg," + sc.map((x) => x[1]).join(",") + ")";
+    $("legenda").firstElementChild.textContent = sc[0][0] + " mm/h"; $("scala").nextElementSibling.textContent = sc[sc.length - 1][0] + "+";
+  }
+  function scalaAccumuli() {
+    const sc = (S.radar.accumuli && S.radar.accumuli.scala) || []; if (!sc.length) return;
+    $("scala").style.background = "linear-gradient(90deg," + sc.map((x) => x[1]).join(",") + ")";
+    $("legenda").firstElementChild.textContent = sc[0][0] + " mm"; $("scala").nextElementSibling.textContent = sc[sc.length - 1][0] + "+ mm";
+  }
+  $("schermo").onclick = () => {
+    const s = $("scena");
+    if (document.fullscreenElement) document.exitFullscreen(); else if (s.requestFullscreen) s.requestFullscreen();
+  };
+  document.addEventListener("fullscreenchange", () => setTimeout(altezza, 50));
+  $("n-chiudi").onclick = () => { $("nerola").style.display = "none"; };
+  $("dove").onclick = () => {
+    if (!navigator.geolocation) return avviso("Il browser non permette di sapere dove sei");
+    avviso("Cerco dove sei…");
+    navigator.geolocation.getCurrentPosition((p) => {
+      V.dove = [p.coords.latitude, p.coords.longitude];
+      V.carta.setView(V.dove, Math.max(V.carta.getZoom(), 10));
+      avviso(""); chiedi(L.latLng(V.dove[0], V.dove[1])); ridisegna();
+    }, () => avviso("Posizione non disponibile"), { timeout: 10000, maximumAge: 300000 });
+  };
+  function avviso(t) { const a = $("avviso"); a.textContent = t; a.style.display = t ? "block" : "none"; if (t) setTimeout(() => { if (a.textContent === t) a.style.display = "none"; }, 4000); }
+
+  // ---------------------------------------------------------------- previsione in un punto (griglia del Lazio)
+  function serieIn(lon, lat) {
+    const g = S.sat && S.sat.griglia; if (!g || !S.griglia) return null;
+    const j = Math.floor((lon - g.lon0) / g.passo), i = Math.floor((g.lat1 - lat) / g.passo);
+    if (i < 0 || j < 0 || i >= g.ny || j >= g.nx) return null;
+    const n = g.nx * g.ny, pioggia = [], nubi = [];
+    for (let k = 0; k < g.passi; k++) { pioggia.push(S.griglia[k * n + i * g.nx + j] / 10); nubi.push(S.griglia[g.passi * n + k * n + i * g.nx + j] / 100); }
+    return { pioggia, nubi, t0: data(g.t0) };
+  }
+  const intensita = (v) => (v < 1 ? "debole" : v < 4 ? "moderata" : v < 15 ? "forte" : "molto forte");
+  function frase(serie) {
+    const p = serie.pioggia, t0 = serie.t0;
+    if (p[0] >= 0.2) { const fine = p.findIndex((v, k) => k > 0 && v < 0.2); return { t: "Sta piovendo (" + intensita(p[0]) + ")" + (fine > 0 ? ", smette verso le " + ora(new Date(t0.getTime() + fine * 600000)) : ""), c: "#f03e3e" }; }
+    const ini = p.findIndex((v) => v >= 0.2);
+    if (ini > 0) { const picco = Math.max(...p.slice(ini, ini + 6)), min = ini * 10;
+      return { t: "Pioggia " + (min < 90 ? "tra circa " + min + " minuti" : "verso le " + ora(new Date(t0.getTime() + min * 60000))) + " (" + intensita(picco) + ")", c: min <= 60 ? "#f03e3e" : "#f59f00" }; }
+    return { t: "Niente pioggia nelle prossime 6 ore", c: "#2fb36d" };
+  }
+  function colore(v) { const sc = S.radar.scala || []; let c = sc.length ? sc[0][1] : "#5aaaf5"; sc.forEach(([s, col]) => { if (v >= s) c = col; }); return c; }
+  function grafico(cv, serie) {
+    const x = cv.getContext("2d"), W = cv.width, H = cv.height, n = serie.pioggia.length, basso = H - 22, alto = 6, w = W / n;
+    x.clearRect(0, 0, W, H);
+    x.beginPath(); x.moveTo(0, basso); serie.nubi.forEach((v, k) => x.lineTo(k * w + w / 2, basso - v * (basso - alto))); x.lineTo(W, basso); x.closePath();
+    x.fillStyle = "rgba(160,175,195,.18)"; x.fill();
+    const max = Math.max(4, ...serie.pioggia);
+    serie.pioggia.forEach((v, k) => { if (v < 0.1) return; const h = Math.max(3, Math.sqrt(v / max) * (basso - alto)); x.fillStyle = colore(v); x.fillRect(k * w + 1, basso - h, w - 2, h); });
+    x.fillStyle = "#8a99ab"; x.font = "600 " + Math.round(H / 6) + "px system-ui"; x.textAlign = "center";
+    for (let k = 0; k < n; k += 6) x.fillText(k === 0 ? "ora" : "+" + k / 6 + "h", Math.min(W - 22, Math.max(18, k * w + w / 2)), H - 4);
+    x.strokeStyle = "rgba(255,255,255,.15)"; x.lineWidth = 2; x.beginPath(); x.moveTo(0, basso + 1); x.lineTo(W, basso + 1); x.stroke();
+  }
+  function km(a1, o1, a2, o2) { const dy = (a2 - a1) * 111.2, dx = (o2 - o1) * 111.2 * Math.cos((a1 + a2) / 2 * Math.PI / 180); return Math.hypot(dx, dy); }
+  function verso(a1, o1, a2, o2) { const a = (Math.atan2((o2 - o1) * Math.cos(a1 * Math.PI / 180), a2 - a1) * 180 / Math.PI + 360) % 360; return PUNTI[Math.floor((a + 22.5) / 45) % 8]; }
+  function chiedi(ll) {
+    const serie = serieIn(ll.lng, ll.lat);
+    if (!serie) { L.popup({ maxWidth: 260 }).setLatLng(ll).setContent("La previsione punto per punto copre il Lazio: tocca un punto più vicino a Nerola.").openOn(V.carta); return; }
+    const d = km(NEROLA[0], NEROLA[1], ll.lat, ll.lng), fr = frase(serie), nu = serie.nubi[0];
+    const cielo = nu < 0.12 ? "sereno" : nu < 0.35 ? "poco nuvoloso" : nu < 0.65 ? "nuvoloso" : "coperto";
+    const titolo = V.dove && km(V.dove[0], V.dove[1], ll.lat, ll.lng) < 1 ? "Dove sei tu" : d < 2 ? "Nerola" : "A " + Math.round(d) + " km a " + verso(NEROLA[0], NEROLA[1], ll.lat, ll.lng) + " di Nerola";
+    const pop = L.popup({ maxWidth: 300, minWidth: 240 }).setLatLng(ll)
+      .setContent("<b>" + titolo + "</b><br><span style='color:" + fr.c + ";font-weight:700'>" + fr.t + "</span><br><span style='color:#9fb0c3'>Cielo adesso: " + cielo + "</span><canvas width='560' height='140'></canvas>")
+      .openOn(V.carta);
+    const cv = pop.getElement() && pop.getElement().querySelector("canvas"); if (cv) grafico(cv, serie);
+  }
+  function schedaNerola() {
+    const n = S.sat && S.sat.nerola; if (!n) { $("nerola").style.display = "none"; return; }
+    const col = (l) => (l === "no" ? "#2fb36d" : l === "dopo" ? "#f59f00" : "#f03e3e");
+    $("n-righe").innerHTML =
+      '<div class="riga"><span class="pallino" style="background:' + col(n.livello_pioggia) + '"></span><span>' + n.pioggia + "</span></div>" +
+      '<div class="riga"><span class="pallino" style="background:' + col(n.livello_fulmini) + '"></span><span>' + n.fulmini + "</span></div>" +
+      '<div class="riga"><span class="pallino" style="background:#8a99ab"></span><span>' + n.cielo + "</span></div>";
+    const serie = serieIn(NEROLA[1], NEROLA[0]); if (serie) grafico($("n-grafico"), serie); else $("n-grafico").style.display = "none";
+    if (window.innerWidth < 640) $("nerola").classList.add("ridotta");
+  }
+
+  // ---------------------------------------------------------------- caricamento (e aggiornamento ogni 2 minuti)
+  async function json(n) { const r = await fetch(n + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(n + " " + r.status); return r.json(); }
+  async function carica(prima) {
+    try {
+      const ind = await json("indice.json");
+      if (!prima && S.radar && ind.aggiornato === S.radar.aggiornato) return;
+      S.radar = ind; S.versione = ind.aggiornato;
+      try { S.sat = await json("satellite.json"); } catch (e) { S.sat = null; }
+      try { const r = await fetch("griglia.bin?t=" + Date.now(), { cache: "no-store" }); S.griglia = r.ok ? new Uint8Array(await r.arrayBuffer()) : null; } catch (e) { S.griglia = null; }
+      const eraIn = V.gioca;
+      if (!V.carta) creaCarta();
+      costruisci(); scalaPioggia(); pulsantiAccumuli(); schedaNerola();
+      if (prima) { avvia(); } else if (eraIn) avvia(); else ridisegna();
+    } catch (e) {
+      avviso("Dati del radar non disponibili al momento, riprovo tra poco");
+    }
+  }
+  carica(true);
+  setInterval(() => carica(false), 120000);
+})();
+</script>
+</body>
+</html>
