@@ -46,7 +46,7 @@
   #strati.aperto #fondi, #strati.aperto #accumuli { display: flex; }
   .piccolo { font-size: 10.5px; color: var(--tenue); text-transform: uppercase; letter-spacing: .7px; padding: 4px 10px 0; font-weight: 700; }
   /* bottoni rotondi */
-  #tasti { position: absolute; right: 12px; bottom: 132px; z-index: 600; display: flex; flex-direction: column; gap: 8px; }
+  #tasti { position: absolute; right: 12px; bottom: 140px; z-index: 600; display: flex; flex-direction: column; gap: 8px; }
   .tondo { all: unset; cursor: pointer; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; }
   .tondo:hover { filter: brightness(1.25); }
   /* scheda di Nerola */
@@ -83,6 +83,7 @@
   .leaflet-popup-content { margin: 12px 14px; }
   .leaflet-popup-content canvas { width: 100%; height: 70px; margin-top: 6px; }
   .leaflet-container a.leaflet-popup-close-button { color: #9fb0c3; }
+  .leaflet-top.leaflet-right { top: 196px; }
   .leaflet-control-zoom { border: 1px solid var(--bordo) !important; border-radius: 12px !important; overflow: hidden; }
   .leaflet-control-zoom a { background: var(--vetro) !important; color: #fff !important; border-color: var(--bordo) !important; }
   @media (max-width: 640px) {
@@ -190,18 +191,20 @@
   const pronta = (im) => im && im.complete && im.naturalWidth > 0;
 
   // ---------------------------------------------------------------- mappa
+  // fondi senza chiave (Esri): grigio scuro, grigio chiaro, foto dal satellite; nomi e confini in uno strato sopra
+  const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
   const FONDI = {
-    scuro: [["https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, attribution: "© OpenStreetMap, © CARTO" }],
-            ["https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, pane: "nomi" }]],
-    chiaro: [["https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, attribution: "© OpenStreetMap, © CARTO" }],
-             ["https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, pane: "nomi" }]],
-    foto: [["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Foto © Esri, Maxar, Earthstar Geographics" }],
-           ["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, pane: "nomi" }]]
+    scuro: [[ESRI + "Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: "Mappa © Esri, HERE, Garmin, © OpenStreetMap" }],
+            [ESRI + "Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, pane: "nomi" }]],
+    chiaro: [[ESRI + "Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: "Mappa © Esri, HERE, Garmin, © OpenStreetMap" }],
+             [ESRI + "Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, pane: "nomi" }]],
+    foto: [[ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Foto © Esri, Maxar, Earthstar Geographics" }],
+           [ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, pane: "nomi" }]]
   };
   function creaCarta() {
     const c = L.map("carta", { zoomControl: true, zoomSnap: 0.25, minZoom: 5, maxZoom: 13, worldCopyJump: false,
                                maxBounds: [[33, 2], [50, 24]], attributionControl: true });
-    c.zoomControl.setPosition("bottomright");
+    c.zoomControl.setPosition("topright");
     c.createPane("nomi").style.zIndex = 460; c.getPane("nomi").style.pointerEvents = "none";
     c.setView(NEROLA, 9);
     c.attributionControl.addAttribution("Radar © Protezione Civile (Radar-DPC) · satellite © EUMETSAT · elaborazione meteonerola.it");
