@@ -1,13 +1,13 @@
 {
- "aggiornata": "2026-12-05T18:45Z",
- "nuovi_confronti": 6,
+ "aggiornata": "2026-12-05T18:55Z",
+ "nuovi_confronti": 2,
  "periodi": {
   "7": {
    "30": {
     "1": {
      "nowcast": 20,
      "persistenza": 20,
-     "casi": 199
+     "casi": 198
     },
     "5": {
      "nowcast": 15,
@@ -19,7 +19,7 @@
     "1": {
      "nowcast": 8,
      "persistenza": 10,
-     "casi": 205
+     "casi": 204
     },
     "5": {
      "nowcast": 5,
@@ -31,7 +31,7 @@
     "1": {
      "nowcast": 3,
      "persistenza": 5,
-     "casi": 213
+     "casi": 212
     },
     "5": {
      "nowcast": 0,
@@ -43,7 +43,7 @@
     "1": {
      "nowcast": 2,
      "persistenza": 3,
-     "casi": 210
+     "casi": 209
     },
     "5": {
      "nowcast": 0,
@@ -57,48 +57,48 @@
     "1": {
      "nowcast": 31,
      "persistenza": 22,
-     "casi": 2793
+     "casi": 2792
     },
     "5": {
      "nowcast": 22,
      "persistenza": 14,
-     "casi": 1777
+     "casi": 1776
     }
    },
    "60": {
     "1": {
      "nowcast": 20,
      "persistenza": 15,
-     "casi": 2815
+     "casi": 2814
     },
     "5": {
      "nowcast": 11,
      "persistenza": 8,
-     "casi": 1808
+     "casi": 1807
     }
    },
    "120": {
     "1": {
      "nowcast": 12,
      "persistenza": 10,
-     "casi": 2821
+     "casi": 2820
     },
     "5": {
      "nowcast": 5,
      "persistenza": 4,
-     "casi": 1850
+     "casi": 1849
     }
    },
    "180": {
     "1": {
      "nowcast": 9,
      "persistenza": 7,
-     "casi": 2840
+     "casi": 2839
     },
     "5": {
      "nowcast": 4,
      "persistenza": 2,
-     "casi": 1818
+     "casi": 1817
     }
    }
   }
@@ -138,15 +138,15 @@
    "casi_fusione": 787
   },
   "180": {
-   "casi": 784,
-   "estrapolazione": -0.063,
-   "casi_estrapolazione": 784,
-   "evoluzione": -0.059,
-   "casi_evoluzione": 768,
+   "casi": 783,
+   "estrapolazione": -0.062,
+   "casi_estrapolazione": 783,
+   "evoluzione": -0.058,
+   "casi_evoluzione": 767,
    "wrf": -0.054,
    "casi_wrf": 769,
    "fusione": -0.035,
-   "casi_fusione": 778
+   "casi_fusione": 777
   }
  }
 }
