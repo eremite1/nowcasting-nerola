@@ -1,5 +1,5 @@
 {
- "aggiornata": "2026-12-05T22:30Z",
+ "aggiornata": "2026-12-05T22:35Z",
  "nuovi_confronti": 4,
  "periodi": {
   "7": {
@@ -19,7 +19,7 @@
     "1": {
      "nowcast": 9,
      "persistenza": 9,
-     "casi": 183
+     "casi": 182
     },
     "5": {
      "nowcast": 5,
@@ -31,7 +31,7 @@
     "1": {
      "nowcast": 3,
      "persistenza": 4,
-     "casi": 191
+     "casi": 190
     },
     "5": {
      "nowcast": 0,
@@ -93,12 +93,12 @@
     "1": {
      "nowcast": 9,
      "persistenza": 7,
-     "casi": 2818
+     "casi": 2817
     },
     "5": {
      "nowcast": 3,
      "persistenza": 2,
-     "casi": 1796
+     "casi": 1795
     }
    }
   }
