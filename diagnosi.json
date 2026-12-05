@@ -1,5 +1,5 @@
 {
- "ora_scarico": "2026-12-05T23:47:01Z",
+ "ora_scarico": "2026-12-05T23:57:01Z",
  "SRI": {
   "primo_file": {
    "proiezione": "Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0",
@@ -14,7 +14,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 2.544999837875366,
+   "massimo": 2.109999895095825,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -26,11 +26,11 @@
   ],
   "scaricati": 25,
   "chiesti": 25,
-  "ultimo": "2026-12-05T23:40Z",
+  "ultimo": "2026-12-05T23:50Z",
   "valori": [
    0.0,
    0.0,
-   2.859999895095825
+   3.044999837875366
   ]
  },
  "IR_108": {
@@ -59,10 +59,10 @@
   ],
   "scaricati": 31,
   "chiesti": 31,
-  "ultimo": "2026-12-05T23:35Z",
+  "ultimo": "2026-12-05T23:45Z",
   "valori": [
    -8.0,
-   9.0,
+   9.5,
    16.0
   ]
  },
@@ -92,7 +92,7 @@
   ],
   "scaricati": 7,
   "chiesti": 7,
-  "ultimo": "2026-12-05T23:40Z",
+  "ultimo": "2026-12-05T23:50Z",
   "valori": [
    0.0,
    0.0,
@@ -146,7 +146,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 1.5099999904632568,
+   "massimo": 1.7799999713897705,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -158,7 +158,7 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-05T23:40Z",
+  "ultimo": "2026-12-05T23:50Z",
   "valori": [
    0.0,
    0.0,
@@ -313,7 +313,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 31.0,
+   "massimo": 30.0,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -325,11 +325,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-05T23:40Z",
+  "ultimo": "2026-12-05T23:50Z",
   "valori": [
    -9999.0,
    -9998.0,
-   10.5
+   12.5
   ]
  },
  "CAPPI_2": {
@@ -346,7 +346,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 29.5,
+   "massimo": 27.5,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -358,7 +358,7 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-05T23:35Z",
+  "ultimo": "2026-12-05T23:45Z",
   "valori": [
    -9999.0,
    -9998.0,
@@ -379,7 +379,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 23.0,
+   "massimo": 23.5,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -391,12 +391,12 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-05T23:35Z",
+  "ultimo": "2026-12-05T23:45Z",
   "valori": [
    -9999.0,
    -9998.0,
    -9998.0
   ]
  },
- "secondi": 35.2
+ "secondi": 35.7
 }
