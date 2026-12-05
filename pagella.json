@@ -1,13 +1,13 @@
 {
- "aggiornata": "2026-12-05T18:35Z",
- "nuovi_confronti": 2,
+ "aggiornata": "2026-12-05T18:45Z",
+ "nuovi_confronti": 6,
  "periodi": {
   "7": {
    "30": {
     "1": {
      "nowcast": 20,
      "persistenza": 20,
-     "casi": 200
+     "casi": 199
     },
     "5": {
      "nowcast": 15,
@@ -19,7 +19,7 @@
     "1": {
      "nowcast": 8,
      "persistenza": 10,
-     "casi": 206
+     "casi": 205
     },
     "5": {
      "nowcast": 5,
@@ -31,7 +31,7 @@
     "1": {
      "nowcast": 3,
      "persistenza": 5,
-     "casi": 214
+     "casi": 213
     },
     "5": {
      "nowcast": 0,
@@ -43,7 +43,7 @@
     "1": {
      "nowcast": 2,
      "persistenza": 3,
-     "casi": 211
+     "casi": 210
     },
     "5": {
      "nowcast": 0,
@@ -57,48 +57,48 @@
     "1": {
      "nowcast": 31,
      "persistenza": 22,
-     "casi": 2794
+     "casi": 2793
     },
     "5": {
      "nowcast": 22,
      "persistenza": 14,
-     "casi": 1778
+     "casi": 1777
     }
    },
    "60": {
     "1": {
      "nowcast": 20,
      "persistenza": 15,
-     "casi": 2816
+     "casi": 2815
     },
     "5": {
      "nowcast": 11,
      "persistenza": 8,
-     "casi": 1809
+     "casi": 1808
     }
    },
    "120": {
     "1": {
      "nowcast": 12,
      "persistenza": 10,
-     "casi": 2822
+     "casi": 2821
     },
     "5": {
      "nowcast": 5,
      "persistenza": 4,
-     "casi": 1851
+     "casi": 1850
     }
    },
    "180": {
     "1": {
      "nowcast": 9,
      "persistenza": 7,
-     "casi": 2841
+     "casi": 2840
     },
     "5": {
      "nowcast": 4,
      "persistenza": 2,
-     "casi": 1819
+     "casi": 1818
     }
    }
   }
@@ -116,9 +116,9 @@
    "casi_fusione": 908
   },
   "60": {
-   "casi": 862,
+   "casi": 861,
    "estrapolazione": 0.376,
-   "casi_estrapolazione": 862,
+   "casi_estrapolazione": 861,
    "evoluzione": 0.386,
    "casi_evoluzione": 861,
    "wrf": 0.002,
@@ -138,15 +138,15 @@
    "casi_fusione": 787
   },
   "180": {
-   "casi": 785,
+   "casi": 784,
    "estrapolazione": -0.063,
-   "casi_estrapolazione": 785,
+   "casi_estrapolazione": 784,
    "evoluzione": -0.059,
-   "casi_evoluzione": 769,
+   "casi_evoluzione": 768,
    "wrf": -0.054,
    "casi_wrf": 769,
-   "fusione": -0.036,
-   "casi_fusione": 779
+   "fusione": -0.035,
+   "casi_fusione": 778
   }
  }
 }
