@@ -1,6 +1,6 @@
 {
- "aggiornata": "2026-12-05T20:10Z",
- "nuovi_confronti": 4,
+ "aggiornata": "2026-12-05T20:15Z",
+ "nuovi_confronti": 2,
  "periodi": {
   "7": {
    "30": {
@@ -43,7 +43,7 @@
     "1": {
      "nowcast": 2,
      "persistenza": 3,
-     "casi": 202
+     "casi": 201
     },
     "5": {
      "nowcast": 0,
@@ -93,12 +93,12 @@
     "1": {
      "nowcast": 9,
      "persistenza": 7,
-     "casi": 2832
+     "casi": 2831
     },
     "5": {
      "nowcast": 4,
      "persistenza": 2,
-     "casi": 1810
+     "casi": 1809
     }
    }
   }
