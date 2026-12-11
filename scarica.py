@@ -29,6 +29,23 @@ import geo
 RIQUADRO_RADAR = (8.3, 17.2, 38.8, 45.4)
 # Pioggia caduta (accumulo in mm) misurata dal radar nelle ultime 1, 3, 6, 12 e 24 ore (prodotti Radar-DPC)
 ACCUMULI = ("SRT1", "CUM3", "CUM6", "CUM12", "CUM24")
+# pioggia massima credibile (mm) per ogni prodotto: oltre e' un errore del radar (eco fissa, interferenze)
+MASSIMO_CREDIBILE = {"SRI": 250.0, "SRT1": 150.0, "CUM3": 250.0, "CUM6": 350.0, "CUM12": 450.0, "CUM24": 600.0}
+
+
+def togli_picchi(a, tipo):
+    """Toglie i punti con pioggia impossibile o isolata (eco fissa di pale eoliche, rilievi, interferenze radio):
+    oltre il massimo credibile, oppure piu' di 5 volte la pioggia dei dintorni (finestra di circa 9 km).
+    Quei punti diventano "nessun dato" invece di far scartare tutta la mappa."""
+    from scipy.ndimage import median_filter
+    a = np.asarray(a, dtype="float32")
+    soglia = MASSIMO_CREDIBILE.get(tipo, 600.0)
+    a[a > soglia] = np.nan
+    base = np.nan_to_num(a, nan=0.0)
+    dintorni = median_filter(base, size=9, mode="nearest")
+    minimo = 20.0 if tipo == "SRI" else 10.0 * (1 + MASSIMO_CREDIBILE.get(tipo, 150.0) / 150.0)
+    a[(base > minimo) & (base > 5.0 * dintorni + 1.0)] = np.nan
+    return a
 # Altri prodotti del radar della Protezione Civile (solo l'ultimo scatto): riflettivita' massima sulla verticale (VMI) e
 # riflettivita' a quota costante 2 e 5 km (CAPPI), in dBZ
 PRODOTTI_DBZ = ("VMI", "CAPPI2", "CAPPI5")
@@ -85,6 +102,8 @@ def serie(tipo, ore, passo_min, riquadro, diagnosi, italia=None):
             continue
         if tipo in ("SRI", "POH") or tipo in ACCUMULI:
             a[a < 0] = np.nan      # valori negativi (-9999) = "nessun dato", non "zero"
+        if tipo == "SRI" or tipo in ACCUMULI:
+            a = togli_picchi(a, tipo)
         if tipo == "TEMP":
             a[(a < -60) | (a > 330)] = np.nan      # il radar scrive -9999 dove non vede (fuori copertura): e' "nessun dato", non "zero"
         if griglia is None:
