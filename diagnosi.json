@@ -1,5 +1,5 @@
 {
- "ora_scarico": "2026-12-12T10:07:01Z",
+ "ora_scarico": "2026-12-12T10:17:01Z",
  "SRI": {
   "primo_file": {
    "proiezione": "Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0",
@@ -14,7 +14,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 21.434999465942383,
+   "massimo": 20.579999923706055,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -26,7 +26,7 @@
   ],
   "scaricati": 25,
   "chiesti": 25,
-  "ultimo": "2026-12-12T10:00Z",
+  "ultimo": "2026-12-12T10:05Z",
   "valori": [
    0.0,
    0.0,
@@ -59,10 +59,10 @@
   ],
   "scaricati": 31,
   "chiesti": 31,
-  "ultimo": "2026-12-12T09:55Z",
+  "ultimo": "2026-12-12T10:05Z",
   "valori": [
    -18.5,
-   9.5,
+   10.0,
    15.5
   ]
  },
@@ -92,7 +92,7 @@
   ],
   "scaricati": 7,
   "chiesti": 7,
-  "ultimo": "2026-12-12T10:00Z",
+  "ultimo": "2026-12-12T10:10Z",
   "valori": [
    0.0,
    0.0,
@@ -146,7 +146,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 7.614999771118164,
+   "massimo": 7.994999885559082,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -158,11 +158,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-12T10:00Z",
+  "ultimo": "2026-12-12T10:10Z",
   "valori": [
    0.0,
    0.0,
-   7.614999771118164
+   7.994999885559082
   ]
  },
  "CUM3": {
@@ -179,7 +179,7 @@
    ],
    "metadati": "",
    "minimo": 0.0,
-   "massimo": 708.0001831054688,
+   "massimo": 1062.80029296875,
    "validi": 0.6202226492074465
   },
   "periodo_min": 30,
@@ -195,7 +195,7 @@
   "valori": [
    0.0,
    0.0,
-   249.58624267578125
+   249.9922637939453
   ]
  },
  "CUM6": {
@@ -212,7 +212,7 @@
    ],
    "metadati": "",
    "minimo": 0.0,
-   "massimo": 1768.6004638671875,
+   "massimo": 2123.400634765625,
    "validi": 0.6204464233334724
   },
   "periodo_min": 30,
@@ -228,7 +228,7 @@
   "valori": [
    0.0,
    0.0,
-   348.1133117675781
+   349.7818908691406
   ]
  },
  "CUM12": {
@@ -245,7 +245,7 @@
    ],
    "metadati": "",
    "minimo": 0.0,
-   "massimo": 3887.801513671875,
+   "massimo": 4242.6015625,
    "validi": 0.6220926751471012
   },
   "periodo_min": 30,
@@ -261,7 +261,7 @@
   "valori": [
    0.0,
    0.0,
-   447.4981689453125
+   449.59130859375
   ]
  },
  "CUM24": {
@@ -278,7 +278,7 @@
    ],
    "metadati": "",
    "minimo": 0.0,
-   "massimo": 8116.80322265625,
+   "massimo": 8471.603515625,
    "validi": 0.6221579930001034
   },
   "periodo_min": 30,
@@ -294,10 +294,43 @@
   "valori": [
    0.0,
    0.0,
-   599.9749755859375
+   572.3040771484375
   ]
  },
  "VMI": {
+  "primo_file": {
+   "proiezione": "Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0",
+   "nodata": null,
+   "forma": [
+    1400,
+    1200
+   ],
+   "passo": [
+    1000.0,
+    1000.0
+   ],
+   "metadati": "",
+   "minimo": -9999.0,
+   "massimo": 51.5,
+   "validi": 1.0
+  },
+  "periodo_min": 5,
+  "ritaglio": [
+   432,
+   842,
+   418,
+   833
+  ],
+  "scaricati": 1,
+  "chiesti": 1,
+  "ultimo": "2026-12-12T10:10Z",
+  "valori": [
+   -9999.0,
+   -9998.0,
+   40.5
+  ]
+ },
+ "CAPPI_2": {
   "primo_file": {
    "proiezione": "Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0",
    "nodata": null,
@@ -323,44 +356,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-12T10:00Z",
+  "ultimo": "2026-12-12T10:05Z",
   "valori": [
    -9999.0,
    -9998.0,
-   44.5
-  ]
- },
- "CAPPI_2": {
-  "primo_file": {
-   "proiezione": "Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0",
-   "nodata": null,
-   "forma": [
-    1400,
-    1200
-   ],
-   "passo": [
-    1000.0,
-    1000.0
-   ],
-   "metadati": "",
-   "minimo": -9999.0,
-   "massimo": 45.0,
-   "validi": 1.0
-  },
-  "periodo_min": 5,
-  "ritaglio": [
-   432,
-   842,
-   418,
-   833
-  ],
-  "scaricati": 1,
-  "chiesti": 1,
-  "ultimo": "2026-12-12T09:55Z",
-  "valori": [
-   -9999.0,
-   -9998.0,
-   45.0
+   41.5
   ]
  },
  "CAPPI_5": {
@@ -377,7 +377,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 29.5,
+   "massimo": 26.5,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -389,12 +389,12 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-12T09:55Z",
+  "ultimo": "2026-12-12T10:05Z",
   "valori": [
    -9999.0,
    -9998.0,
-   17.5
+   23.0
   ]
  },
- "secondi": 58.2
+ "secondi": 55.6
 }
