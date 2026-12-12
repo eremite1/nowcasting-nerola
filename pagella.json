@@ -1,6 +1,6 @@
 {
- "aggiornata": "2026-12-12T11:50Z",
- "nuovi_confronti": 7,
+ "aggiornata": "2026-12-12T11:55Z",
+ "nuovi_confronti": 2,
  "periodi": {
   "7": {
    "30": {
@@ -127,15 +127,15 @@
    "casi_fusione": 314
   },
   "120": {
-   "casi": 304,
-   "estrapolazione": 0.042,
-   "casi_estrapolazione": 304,
+   "casi": 303,
+   "estrapolazione": 0.041,
+   "casi_estrapolazione": 303,
    "evoluzione": 0.073,
-   "casi_evoluzione": 295,
+   "casi_evoluzione": 294,
    "wrf": -0.008,
-   "casi_wrf": 291,
-   "fusione": 0.104,
-   "casi_fusione": 298
+   "casi_wrf": 290,
+   "fusione": 0.103,
+   "casi_fusione": 297
   },
   "180": {
    "casi": 298,
