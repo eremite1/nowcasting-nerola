@@ -1,5 +1,5 @@
 {
- "ora_scarico": "2026-12-12T09:47:01Z",
+ "ora_scarico": "2026-12-12T09:57:01Z",
  "SRI": {
   "primo_file": {
    "proiezione": "Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0",
@@ -26,7 +26,7 @@
   ],
   "scaricati": 25,
   "chiesti": 25,
-  "ultimo": "2026-12-12T09:40Z",
+  "ultimo": "2026-12-12T09:45Z",
   "valori": [
    0.0,
    0.0,
@@ -46,7 +46,7 @@
     1000.0
    ],
    "metadati": "",
-   "minimo": -45.5,
+   "minimo": -45.0,
    "massimo": 17.0,
    "validi": 1.0
   },
@@ -59,10 +59,10 @@
   ],
   "scaricati": 31,
   "chiesti": 31,
-  "ultimo": "2026-12-12T09:35Z",
+  "ultimo": "2026-12-12T09:45Z",
   "valori": [
-   -19.0,
-   9.0,
+   -18.0,
+   9.5,
    15.5
   ]
  },
@@ -92,11 +92,11 @@
   ],
   "scaricati": 7,
   "chiesti": 7,
-  "ultimo": "2026-12-12T09:40Z",
+  "ultimo": "2026-12-12T09:50Z",
   "valori": [
    0.0,
    0.0,
-   0.0
+   0.433071106672287
   ]
  },
  "TEMP": {
@@ -146,7 +146,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 9.229999542236328,
+   "massimo": 8.264999389648438,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -158,11 +158,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-12T09:40Z",
+  "ultimo": "2026-12-12T09:50Z",
   "valori": [
    0.0,
    0.0,
-   4.434999942779541
+   5.605000019073486
   ]
  },
  "CUM3": {
@@ -311,7 +311,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 47.0,
+   "massimo": 45.5,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -323,11 +323,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-12T09:40Z",
+  "ultimo": "2026-12-12T09:50Z",
   "valori": [
    -9999.0,
    -9998.0,
-   40.0
+   45.5
   ]
  },
  "CAPPI_2": {
@@ -344,7 +344,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 41.5,
+   "massimo": 42.5,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -356,11 +356,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-12T09:35Z",
+  "ultimo": "2026-12-12T09:45Z",
   "valori": [
    -9999.0,
    -9998.0,
-   41.5
+   41.0
   ]
  },
  "CAPPI_5": {
@@ -377,7 +377,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 32.5,
+   "massimo": 33.0,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -389,12 +389,12 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-12T09:35Z",
+  "ultimo": "2026-12-12T09:45Z",
   "valori": [
    -9999.0,
    -9998.0,
-   12.0
+   18.5
   ]
  },
- "secondi": 56.4
+ "secondi": 55.2
 }
