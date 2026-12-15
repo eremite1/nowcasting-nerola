@@ -81,7 +81,8 @@ BBOX_IT = (6.5, 18.8, 36.5, 47.1)           # = zona "italia" di disegna.py
 LARGHEZZA_IT = 900
 ALTEZZA_IT = int(round(LARGHEZZA_IT * (BBOX_IT[3] - BBOX_IT[2]) / (BBOX_IT[1] - BBOX_IT[0]) / math.cos(math.radians(41.8))))
 # prodotti "per esperti" (oltre alla mappa con le nubi, che e' il prodotto principale)
-PRODOTTI = [("visibile", "Visibile HD"), ("colori", "Colori reali"), ("infrarosso", "Infrarosso"), ("topnubi", "Top nubi")]
+PRODOTTI = [("visibile", "Visibile HD"), ("colori", "Colori reali"), ("infrarosso", "Infrarosso"), ("topnubi", "Top nubi"),
+            ("temporali", "Sandwich temporali")]
 # cambiando VERSIONE tutte le immagini vengono ridisegnate (serve quando cambia lo stile)
 VERSIONE = "v3"
 TARATURA_DEFAULT = [40.0 - g * 110.0 / 255.0 for g in range(256)]   # usata solo se non c'e' mai stata una taratura
@@ -304,6 +305,34 @@ def scala_topnubi(T):
     return rgb
 
 
+# "Sandwich" classico (stile delle animazioni dei temporali sui social): sotto il visibile di giorno (o l'infrarosso
+# grigio di notte), le cime fredde dei temporali colorate e trasparenti: blu-verde, giallo, arancio, rosso.
+FASCE_SANDWICH = [(-30.0, (0.16, 0.30, 0.47), 0.00), (-36.0, (0.15, 0.40, 0.58), 0.45), (-42.0, (0.20, 0.60, 0.66), 0.60),
+                  (-48.0, (0.95, 0.93, 0.66), 0.70), (-54.0, (0.98, 0.82, 0.45), 0.78), (-60.0, (0.97, 0.63, 0.30), 0.84),
+                  (-66.0, (0.95, 0.45, 0.24), 0.88), (-72.0, (0.88, 0.25, 0.20), 0.92), (-80.0, (0.62, 0.08, 0.14), 0.95)]
+
+
+def scala_sandwich(gv, T, w):
+    """gv: grigio di base 0-1 (visibile di giorno, infrarosso di notte); T: temperatura della cima delle nubi; w: 1 = giorno."""
+    T = np.nan_to_num(T, nan=20.0)
+    g = np.clip(np.nan_to_num(gv), 0, 1)
+    w = np.clip(np.nan_to_num(w), 0, 1)
+    g = w * g + (1 - w) * (0.10 + 0.62 * g)          # di notte la base e' un grigio piu' scuro
+    col = np.zeros(T.shape + (3,), "float32")
+    alfa = np.zeros(T.shape, "float32")
+    for (ta, ca, aa), (tb, cb, ab) in zip(FASCE_SANDWICH[:-1], FASCE_SANDWICH[1:]):
+        m = (T <= ta) & (T > tb)
+        f = ((ta - T) / (ta - tb))[m]
+        col[m] = np.array(ca) * (1 - f[:, None]) + np.array(cb) * f[:, None]
+        alfa[m] = aa * (1 - f) + ab * f
+    m = T <= FASCE_SANDWICH[-1][0]
+    col[m], alfa[m] = FASCE_SANDWICH[-1][1], FASCE_SANDWICH[-1][2]
+    # il colore conserva la "trama" delle nubi (torri, cupole): lo moltiplico per la luce del visibile/infrarosso
+    trama = (0.62 + 0.45 * g)[..., None]
+    base = np.repeat(g[..., None], 3, axis=-1)
+    return np.clip(base * (1 - alfa[..., None]) + np.clip(col * trama, 0, 1) * alfa[..., None], 0, 1)
+
+
 def a_temp(g, tab):
     tab = np.asarray(tab)
     x = np.clip(np.nan_to_num(g, nan=0.0) * 255.0, 0, 255)
@@ -432,6 +461,7 @@ def italia_sat(cache, disponibili, tab, out, prec, indice):
             jpeg(np.repeat(gv[..., None], 3, axis=-1), cart / nomi["visibile"])
             jpeg(np.repeat(np.nan_to_num(irg)[..., None], 3, axis=-1), cart / nomi["infrarosso"])
             jpeg(scala_topnubi(T), cart / nomi["topnubi"])
+            jpeg(scala_sandwich(gv, T, giorno(cosz) if v is not None else 0 * cosz), cart / nomi["temporali"])
             geo = leggi(cache, "it_geo", t)
             if geo is not None:
                 geo = np.stack([disegna.ricampiona(geo[..., c], mappa_b) for c in range(3)], axis=-1)
@@ -617,6 +647,7 @@ def main():
                     (cart / f"rifare_{t:%Y%m%d_%H%M}").write_text("")
                 jpeg(np.repeat(irg[..., None], 3, axis=-1), cart / nomi["infrarosso"])
                 jpeg(scala_topnubi(T), cart / nomi["topnubi"])
+                jpeg(scala_sandwich(gv, T, w if vis is not None else 0 * w), cart / nomi["temporali"])
                 fatti += 1
             if serve_campo:
                 if cz is None:

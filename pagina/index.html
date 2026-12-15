@@ -404,6 +404,7 @@
           <option value="colori">Colori reali / luci notturne</option>
           <option value="infrarosso">Infrarosso</option>
           <option value="topnubi">Top nubi (temperatura)</option>
+          <option value="temporali">Sandwich temporali</option>
         </select>
       </label>
     </div>
@@ -1005,7 +1006,7 @@
     x.globalAlpha = 1; strato(zona + (esperto ? "/confini_bianchi.png" : "/confini.png"), 1);
     x.restore();
     const p0 = L.passi[Math.round(L.pos)], p = acc ? { t: data(acc.ora), m: 0, tipo: "oss" } : p0, l = locale(p.t);
-    const nomi = { visibile: "Satellite visibile HD", colori: "Satellite colori reali", infrarosso: "Satellite infrarosso", topnubi: "Top nubi" };
+    const nomi = { visibile: "Satellite visibile HD", colori: "Satellite colori reali", infrarosso: "Satellite infrarosso", topnubi: "Top nubi", temporali: "Sandwich temporali" };
     const prefisso = vistaTipo === "radar" ? "Radar" : "Satellite e radar";
     const tit = esperto ? nomi[esperto] + (conTop ? " e cime dei temporali" : "") : conTop ? "Cime dei temporali" : (p.tipo === "prev" ? (vistaTipo === "radar" ? "Radar previsto +" : "Previsione +") + (p.m >= 60 ? Math.floor(p.m / 60) + "h " : "") + (p.m % 60 ? (p.m % 60) + "min" : "") : prefisso);
     x.fillStyle = "#111"; x.textBaseline = "middle"; x.textAlign = "left"; x.font = "600 21px system-ui, sans-serif";
@@ -1258,7 +1259,8 @@
     visibile: "Visibile ad alta definizione (0,6 µm, pixel di 500 m), come una foto in bianco e nero. Di notte passa da solo all'infrarosso.",
     colori: "Colori reali di giorno; di notte nubi grigio-azzurre e luci delle città.",
     infrarosso: "Infrarosso (10,5 µm): più una nube è bianca, più è fredda, cioè più è alta. Funziona anche di notte.",
-    topnubi: "Temperatura della cima delle nubi: grigio sopra -30 °C, poi azzurro -30/-40, blu -40/-50, verde -50/-58, giallo -58/-64, arancio -64/-70, rosso -70/-75, viola sotto -75 °C. Sotto -50 °C nubi temporalesche molto alte."
+    topnubi: "Temperatura della cima delle nubi: grigio sopra -30 °C, poi azzurro -30/-40, blu -40/-50, verde -50/-58, giallo -58/-64, arancio -64/-70, rosso -70/-75, viola sotto -75 °C. Sotto -50 °C nubi temporalesche molto alte.",
+    temporali: "Sandwich: di giorno il visibile ad alta definizione (si vedono le torri e le cupole dei temporali), di notte l'infrarosso; sopra, trasparenti, le cime delle nubi piu' fredde di -30 °C: blu-verde fino a -45, giallo -45/-55, arancio -55/-68, rosso sotto -68 °C. Piu' e' arancio-rosso, piu' il temporale e' alto e forte.",
   };
 
   // ------------------------------------------------------------------ caricamento
