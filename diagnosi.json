@@ -1,5 +1,5 @@
 {
- "ora_scarico": "2026-12-19T13:47:01Z",
+ "ora_scarico": "2026-12-19T13:57:01Z",
  "SRI": {
   "primo_file": {
    "proiezione": "Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0",
@@ -26,7 +26,7 @@
   ],
   "scaricati": 25,
   "chiesti": 25,
-  "ultimo": "2026-12-19T13:40Z",
+  "ultimo": "2026-12-19T13:45Z",
   "valori": [
    0.0,
    0.0,
@@ -59,9 +59,9 @@
   ],
   "scaricati": 31,
   "chiesti": 31,
-  "ultimo": "2026-12-19T13:35Z",
+  "ultimo": "2026-12-19T13:45Z",
   "valori": [
-   -43.5,
+   -42.0,
    -3.0,
    16.5
   ]
@@ -92,7 +92,7 @@
   ],
   "scaricati": 7,
   "chiesti": 7,
-  "ultimo": "2026-12-19T13:40Z",
+  "ultimo": "2026-12-19T13:50Z",
   "valori": [
    0.0,
    0.0,
@@ -146,7 +146,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 15.739999771118164,
+   "massimo": 15.00999927520752,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -158,11 +158,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-19T13:40Z",
+  "ultimo": "2026-12-19T13:45Z",
   "valori": [
    0.0,
    0.0,
-   15.739999771118164
+   15.00999927520752
   ]
  },
  "CUM3": {
@@ -323,11 +323,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-19T13:40Z",
+  "ultimo": "2026-12-19T13:50Z",
   "valori": [
    -9999.0,
    -9998.0,
-   42.5
+   42.0
   ]
  },
  "CAPPI_2": {
@@ -344,7 +344,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 42.0,
+   "massimo": 44.0,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -356,11 +356,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-19T13:35Z",
+  "ultimo": "2026-12-19T13:45Z",
   "valori": [
    -9999.0,
    -9998.0,
-   42.0
+   40.5
   ]
  },
  "CAPPI_5": {
@@ -377,7 +377,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 42.0,
+   "massimo": 40.5,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -389,11 +389,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-19T13:35Z",
+  "ultimo": "2026-12-19T13:45Z",
   "valori": [
    -9999.0,
    -9998.0,
-   42.0
+   40.5
   ]
  },
  "secondi": 39.2
