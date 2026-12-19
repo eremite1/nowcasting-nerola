@@ -1,73 +1,73 @@
-=== giro delle 14:07 UTC ===
-SRI: ultimo 2026-12-19T14:00Z, periodo 5 min, ne chiedo 25 ogni 5 min
+=== giro delle 14:17 UTC ===
+SRI: ultimo 2026-12-19T14:10Z, periodo 5 min, ne chiedo 25 ogni 5 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
   SRI: 25 su 25, ritaglio (750, 779), valori [0.0, 0.0, 51.084999084472656]
-IR_108: ultimo 2026-12-19T13:55Z, periodo 5 min, ne chiedo 31 ogni 5 min
+IR_108: ultimo 2026-12-19T14:05Z, periodo 5 min, ne chiedo 31 ogni 5 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
-  IR_108: 31 su 31, ritaglio (410, 415), valori [-42.0, -3.0, 16.5]
-POH: ultimo 2026-12-19T14:00Z, periodo 5 min, ne chiedo 7 ogni 10 min
+  IR_108: 31 su 31, ritaglio (410, 415), valori [-40.5, -3.5, 16.5]
+POH: ultimo 2026-12-19T14:10Z, periodo 5 min, ne chiedo 7 ogni 10 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
   POH: 7 su 7, ritaglio (410, 415), valori [0.0, 0.0, 0.0]
 TEMP: ultimo 2026-12-19T13:00Z, periodo 60 min, ne chiedo 1 ogni 60 min
   griglia: geografica (lon/lat), [576, 631], passo [0.019983009747110096, 0.019983009747110096], nodata None
   TEMP: 1 su 1, ritaglio (186, 246), valori [-5.949839115142822, 0.0, 18.56833267211914]
-SRT1: ultimo 2026-12-19T14:00Z, periodo 5 min, ne chiedo 1 ogni 60 min
+SRT1: ultimo 2026-12-19T14:10Z, periodo 5 min, ne chiedo 1 ogni 60 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
-  SRT1: 1 su 1, ritaglio (410, 415), valori [0.0, 0.0, 18.91499900817871]
+  SRT1: 1 su 1, ritaglio (410, 415), valori [0.0, 0.0, 21.07499885559082]
 CUM3: ultimo 2026-12-19T13:30Z, periodo 30 min, ne chiedo 1 ogni 60 min
   griglia: geografica (lon/lat), [1233, 1341], passo [0.01, 0.01], nodata -9999.0
-  CUM3: 1 su 1, ritaglio (366, 486), valori [0.0, 0.0, 249.1864471435547]
+  CUM3: 1 su 1, ritaglio (366, 486), valori [0.0, 0.0, 249.78598022460938]
 CUM6: ultimo 2026-12-19T13:30Z, periodo 30 min, ne chiedo 1 ogni 60 min
   griglia: geografica (lon/lat), [1233, 1341], passo [0.01, 0.01], nodata -9999.0
-  CUM6: 1 su 1, ritaglio (366, 486), valori [0.0, 0.0, 347.86602783203125]
+  CUM6: 1 su 1, ritaglio (366, 486), valori [0.0, 0.0, 348.4739074707031]
 CUM12: ultimo 2026-12-19T13:30Z, periodo 30 min, ne chiedo 1 ogni 60 min
   griglia: geografica (lon/lat), [1233, 1341], passo [0.01, 0.01], nodata -9999.0
-  CUM12: 1 su 1, ritaglio (366, 486), valori [0.0, 5.811288833618164, 449.78729248046875]
+  CUM12: 1 su 1, ritaglio (366, 486), valori [0.0, 5.831691741943359, 441.3904113769531]
 CUM24: ultimo 2026-12-19T13:30Z, periodo 30 min, ne chiedo 1 ogni 60 min
   griglia: geografica (lon/lat), [1233, 1341], passo [0.01, 0.01], nodata -9999.0
-  CUM24: 1 su 1, ritaglio (366, 486), valori [0.0, 13.155000686645508, 591.3448486328125]
-VMI: ultimo 2026-12-19T14:00Z, periodo 5 min, ne chiedo 1 ogni 5 min
+  CUM24: 1 su 1, ritaglio (366, 486), valori [0.0, 13.168844223022461, 595.0581665039062]
+VMI: ultimo 2026-12-19T14:10Z, periodo 5 min, ne chiedo 1 ogni 5 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
-  VMI: 1 su 1, ritaglio (410, 415), valori [-9999.0, -9998.0, 40.0]
-CAPPI_2: ultimo 2026-12-19T13:55Z, periodo 5 min, ne chiedo 1 ogni 5 min
+  VMI: 1 su 1, ritaglio (410, 415), valori [-9999.0, -9998.0, 40.5]
+CAPPI_2: ultimo 2026-12-19T14:05Z, periodo 5 min, ne chiedo 1 ogni 5 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
-  CAPPI_2: 1 su 1, ritaglio (410, 415), valori [-9999.0, -9998.0, 40.5]
-CAPPI_5: ultimo 2026-12-19T13:55Z, periodo 5 min, ne chiedo 1 ogni 5 min
+  CAPPI_2: 1 su 1, ritaglio (410, 415), valori [-9999.0, -9998.0, 39.5]
+CAPPI_5: ultimo 2026-12-19T14:05Z, periodo 5 min, ne chiedo 1 ogni 5 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
-  CAPPI_5: 1 su 1, ritaglio (410, 415), valori [-9999.0, -9998.0, 33.0]
-fatto in 40.4 s
+  CAPPI_5: 1 su 1, ritaglio (410, 415), valori [-9999.0, -9998.0, 33.5]
+fatto in 39.6 s
 WRF: corsa 2026-12-19 00 UTC, da 19 00:30 a 21 23:30 UTC
 {
- "t0": "2026-12-19T14:00Z",
+ "t0": "2026-12-19T14:10Z",
  "scatti_per_il_movimento": 4,
  "metodo": "due scale + WRF corretto punto per punto",
  "movimento": {
-  "pixel_pioggia": 25064,
-  "velocita_media_kmh": 44.3,
+  "pixel_pioggia": 26245,
+  "velocita_media_kmh": 44.8,
   "direzione": 238
  },
  "movimento_sistema": {
-  "velocita_kmh": 23.0,
-  "direzione": 204
+  "velocita_kmh": 21.5,
+  "direzione": 207
  },
- "vita_media_min": 39,
- "vita_celle_min": 25,
- "vita_sistema_min": 92,
- "correlazione_30min": 0.461,
+ "vita_media_min": 38,
+ "vita_celle_min": 22,
+ "vita_sistema_min": 78,
+ "correlazione_30min": 0.449,
  "wrf": {
   "usato": true,
   "corsa": "2026-12-19 00 UTC",
-  "abilita": 0.53,
+  "abilita": 0.38,
   "correzione_intensita": true,
   "area_osservata": 0.13,
-  "area_modello": 0.273,
-  "correlazione_prima": 0.418,
-  "correlazione_dopo": 0.639,
-  "spostamento_medio_px": 19.8,
-  "spostamento_massimo_px": 48.0
+  "area_modello": 0.284,
+  "correlazione_prima": 0.265,
+  "correlazione_dopo": 0.491,
+  "spostamento_medio_px": 26.4,
+  "spostamento_massimo_px": 53.7
  },
  "movimento_wrf_ore": 6,
- "peso_evoluzione_wrf": 0.64,
+ "peso_evoluzione_wrf": 0.49,
  "vento_wrf_usato": true,
  "evoluzione": {
   "passi_con_wrf": 36,
@@ -118,29 +118,30 @@ WRF: corsa 2026-12-19 00 UTC, da 19 00:30 a 21 23:30 UTC
   "wrf_totale"
  ]
 }
-confronti nuovi: 6, righe nello storico: 29302, file in archivio: 22
+confronti nuovi: 4, righe nello storico: 29306, file in archivio: 22
 Lazio: 860x845 px, radar 25, previsione 36
 Sabina: 860x863 px, radar 25, previsione 36
 Italia: 900x1040 px, radar 25, previsione 0
-ultime immagini EUMETView: {'ir': '2026-12-19T13:50Z', 'vis': '2026-12-19T13:50Z', 'geo': '2026-12-19T13:40Z', 'lampi': '2026-12-19T13:55Z', 'largo': '2026-12-19T13:50Z', 'it_ir': '2026-12-19T13:50Z', 'it_vis': '2026-12-19T13:50Z', 'it_geo': '2026-12-19T13:40Z', 'it_lampi': '2026-12-19T13:55Z'}
+  lampi 2026-12-19T14:00Z: non scaricato (<urlopen error [Errno 111] Connection refused>)
+ultime immagini EUMETView: {'ir': '2026-12-19T14:00Z', 'vis': '2026-12-19T14:00Z', 'geo': '2026-12-19T13:50Z', 'lampi': '2026-12-19T14:05Z', 'largo': '2026-12-19T14:00Z', 'it_ir': '2026-12-19T14:00Z', 'it_vis': '2026-12-19T14:00Z', 'it_geo': '2026-12-19T13:50Z', 'it_lampi': '2026-12-19T14:05Z'}
 immagini da scaricare: 9
-scaricate 9 su 9 in 64 s
-taratura infrarosso: {'fonte': 'infrarosso Protezione Civile', 'coppie': 15, 'grigio_min': 39, 'grigio_max': 110, 'temp_calda': 14.0, 'temp_fredda': -17.0}
+scaricate 8 su 9 in 87 s
+taratura infrarosso: {'fonte': 'infrarosso Protezione Civile', 'coppie': 15, 'grigio_min': 40, 'grigio_max': 110, 'temp_calda': 13.7, 'temp_fredda': -17.0}
 Lazio: satellite 15 istanti, disegnati ora 2
 Sabina: satellite 15 istanti, disegnati ora 2
 Italia: satellite 15 istanti, disegnati ora 2
-previsione nubi: {'ultimo_satellite': '2026-12-19T13:50Z', 'velocita_kmh': 12.2, 'direzione': 232, 'correlazione_30min': 0.612, 'vita_media_min': 61, 'wrf': {'usato': True, 'abilita': 0.05, 'nuvolosita_wrf': 0.46, 'nuvolosita_satellite': 0.39, 'spostamento_medio_km': 12.0, 'correlazione_prima': -0.025, 'correlazione_dopo': 0.087}, 'peso_evoluzione_wrf': 1.0, 'modalita': 'wrf_totale', 'evoluzione': {'passi_con_wrf': 37, 'passi_senza_wrf': 0}, 'zona_grande': {'usata': True, 'passo_km': 1.68, 'velocita_kmh': 27.2, 'direzione': 252}}
-gara nubi: 4 confronti nuovi
-Nerola: {'pioggia': 'Pioggia in arrivo a Nerola tra circa 50 minuti (moderata)', 'livello_pioggia': 'presto', 'fulmini': "Fulmine piu' vicino: 395 km verso nord-est, 30 minuti fa", 'livello_fulmini': 'lontano', 'cielo': 'Cielo nuvoloso; nubi da sud-ovest a 12 km/h', 'copertura': 0.46, 'cape': 78, 'quota_neve': 2300, 'tipo_10min': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'pioggia_10min': [0.0, 0.1, 0.1, 0.1, 0.1, 0.4, 0.1, 0.7, 0.7, 0.8, 1.2, 1.6, 2.2, 2.0, 1.9, 1.6, 1.2, 0.7, 0.3, 0.3, 0.3, 0.4, 0.4, 0.5, 0.6, 0.6, 0.5, 0.5, 0.4, 0.5, 0.6, 0.7, 0.6, 0.6, 0.7, 0.9, 1.1], 'nubi_10min': [0.46, 0.56, 0.61, 0.66, 0.69, 0.72, 0.74, 0.71, 0.68, 0.64, 0.61, 0.56, 0.52, 0.52, 0.51, 0.51, 0.5, 0.5, 0.5, 0.47, 0.44, 0.42, 0.4, 0.38, 0.37, 0.36, 0.35, 0.35, 0.36, 0.38, 0.4, 0.42, 0.45, 0.47, 0.5, 0.53, 0.56]}
-gara: 14:10
-gara pioggia: 10 confronti nuovi, metodi archiviati 16, in testa (7 giorni): Quella sul radar 33.5%, Il migliore a ogni scadenza 33.5%, Dal radar al WRF in 3 ore 32.5%
+previsione nubi: {'ultimo_satellite': '2026-12-19T14:00Z', 'velocita_kmh': 11.3, 'direzione': 229, 'correlazione_30min': 0.563, 'vita_media_min': 52, 'wrf': {'usato': True, 'abilita': 0.08, 'nuvolosita_wrf': 0.47, 'nuvolosita_satellite': 0.39, 'spostamento_medio_km': 10.3, 'correlazione_prima': 0.032, 'correlazione_dopo': 0.127}, 'peso_evoluzione_wrf': 1.0, 'modalita': 'wrf_totale', 'evoluzione': {'passi_con_wrf': 37, 'passi_senza_wrf': 0}, 'zona_grande': {'usata': True, 'passo_km': 1.68, 'velocita_kmh': 27.5, 'direzione': 252}}
+gara nubi: 6 confronti nuovi
+Nerola: {'pioggia': 'Pioggia in arrivo a Nerola tra circa 40 minuti (debole)', 'livello_pioggia': 'presto', 'fulmini': "Fulmine piu' vicino: 394 km verso nord-est, 10 minuti fa", 'livello_fulmini': 'lontano', 'cielo': "Cielo nuvoloso, coperto tra un paio d'ore; nubi da sud-ovest a 11 km/h", 'copertura': 0.37, 'cape': 72, 'quota_neve': 2300, 'tipo_10min': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'pioggia_10min': [0.0, 0.1, 0.1, 0.1, 0.7, 0.3, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.5, 0.7, 0.9, 1.2, 1.5, 1.6, 1.7, 1.7, 1.7, 1.7, 1.7, 1.5, 1.3, 1.1, 1.0, 0.9, 0.7, 1.0, 1.3, 1.6, 1.8, 1.9, 2.1], 'nubi_10min': [0.37, 0.49, 0.55, 0.6, 0.64, 0.68, 0.69, 0.7, 0.7, 0.7, 0.7, 0.69, 0.65, 0.61, 0.58, 0.54, 0.5, 0.47, 0.43, 0.41, 0.39, 0.37, 0.37, 0.37, 0.37, 0.37, 0.38, 0.4, 0.41, 0.42, 0.44, 0.46, 0.48, 0.49, 0.51, 0.53, 0.55]}
+gara: 14:20
+gara pioggia: 7 confronti nuovi, metodi archiviati 16, in testa (7 giorni): Quella sul radar 33.5%, Il migliore a ogni scadenza 33.5%, Dal radar al WRF in 3 ore 32.5%
 pubblicato: {"chiave": "per_scadenza", "nome": "Il migliore a ogni scadenza", "motivo": "il migliore a ogni scadenza: +120 min: Radar guidato tutto dal WRF 26% (contro 23%); +180 min: Dal radar al WRF in 1 ora 22% (contro 15%); +240 min: Dal radar al WRF in 1 ora 21% (contro 11%); +300 min: Solo WRF 21% (contro 9%); +360 min: Dal radar al WRF in 1 ora 20% (contro 8%)", "per_scadenza": {"30": "Radar che evolve col WRF", "60": "Radar che evolve col WRF", "120": "Radar guidato tutto dal WRF", "180": "Dal radar al WRF in 1 ora", "240": "Dal radar al WRF in 1 ora", "300": "Solo WRF", "360": "Dal radar al WRF in 1 ora"}}
 /home/runner/work/nowcasting-nerola/nowcasting-nerola/radar3d.py:48: RuntimeWarning: All-NaN slice encountered
   return np.nanmax(b, axis=(1, 3)) if modo == "max" else np.nanmean(b, axis=(1, 3))
-radar 3D: 10 quote su 10, 172x169 celle, 16411 con eco, valori {'CAPPI_1': [-23.0, 40.0], 'CAPPI_2': [-27.5, 39.5], 'CAPPI_3': [-28.5, 36.0], 'CAPPI_4': [-19.0, 33.5], 'CAPPI_5': [-26.5, 33.5], 'CAPPI_6': [-21.0, 33.5], 'CAPPI_7': [-29.0, 33.5], 'CAPPI_8': [-22.5, 33.5], 'CAPPI_9': [-23.5, 33.5], 'CAPPI_10': [-20.5, 33.5]}
-radar nei punti: 1 ore nuove, 37056 righe, 192 punti
+radar 3D: 10 quote su 10, 172x169 celle, 15893 con eco, valori {'CAPPI_1': [-22.5, 39.5], 'CAPPI_2': [-25.0, 40.0], 'CAPPI_3': [-23.5, 38.0], 'CAPPI_4': [-19.0, 38.0], 'CAPPI_5': [-27.0, 38.0], 'CAPPI_6': [-22.0, 38.0], 'CAPPI_7': [-27.5, 38.0], 'CAPPI_8': [-23.5, 38.0], 'CAPPI_9': [-25.5, 38.0], 'CAPPI_10': [-21.5, 38.0]}
+radar nei punti: 0 ore nuove, 37056 righe, 192 punti
 radar orario sulla griglia comune: 193 ore
 WRF nei punti: corsa 2026-12-19T00:00Z, 13824 righe
-stazione: {'ora': '2026-12-19T14:10Z', 'temperatura': 11.6, 'umidita': 98.0, 'intensita': 0.0, 'pioggia_oggi': 18.8, 'aggiornata': True}
-ALLERTA: 🌧️ Pioggia in arrivo a Nerola - Pioggia in arrivo a Nerola tra circa 50 minuti (moderata)
-=== giro finito alle 14:10:46 UTC ===
+stazione: {'ora': '2026-12-19T14:20Z', 'temperatura': 11.6, 'umidita': 98.0, 'intensita': 0.0, 'pioggia_oggi': 18.8, 'aggiornata': True}
+nessuna allerta da mandare
+=== giro finito alle 14:21:05 UTC ===
