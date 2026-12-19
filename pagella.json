@@ -1,6 +1,6 @@
 {
- "aggiornata": "2026-12-19T14:30Z",
- "nuovi_confronti": 4,
+ "aggiornata": "2026-12-19T14:35Z",
+ "nuovi_confronti": 1,
  "periodi": {
   "7": {
    "30": {
@@ -43,7 +43,7 @@
     "1": {
      "nowcast": 12,
      "persistenza": 9,
-     "casi": 405
+     "casi": 406
     },
     "5": {
      "nowcast": 4,
@@ -57,24 +57,24 @@
     "1": {
      "nowcast": 28,
      "persistenza": 20,
-     "casi": 1794
+     "casi": 1793
     },
     "5": {
      "nowcast": 17,
      "persistenza": 12,
-     "casi": 1229
+     "casi": 1228
     }
    },
    "60": {
     "1": {
      "nowcast": 16,
      "persistenza": 12,
-     "casi": 1817
+     "casi": 1816
     },
     "5": {
      "nowcast": 8,
      "persistenza": 6,
-     "casi": 1236
+     "casi": 1235
     }
    },
    "120": {
@@ -93,7 +93,7 @@
     "1": {
      "nowcast": 6,
      "persistenza": 5,
-     "casi": 1830
+     "casi": 1831
     },
     "5": {
      "nowcast": 2,
