@@ -1,0 +1,53 @@
+=== giro delle 22:37 UTC ===
+  SRI 2026-12-15T04:00Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;97bbce17&#46;1798238235&#46;16b5f40d\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T04:05Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;abbbce17&#46;1798238235&#46;41ed0e79\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T04:10Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;97bbce17&#46;1798238235&#46;16b5f571\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T04:15Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;abbbce17&#46;1798238235&#46;41ed11a4\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T04:25Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;abbbce17&#46;1798238257&#46;41edb9b0\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T04:30Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;abbbce17&#46;1798238257&#46;41edba50\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T04:20Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;97bbce17&#46;1798238257&#46;16b6ea47\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T04:35Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;abbbce17&#46;1798238257&#46;41edbd25\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T04:45Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;97bbce17&#46;1798238279&#46;16b7de36\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T04:40Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;abbbce17&#46;1798238279&#46;41ee666a\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T04:50Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;abbbce17&#46;1798238279&#46;41ee6943\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T04:55Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;97bbce17&#46;1798238279&#46;16b7e375\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T05:05Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;abbbce17&#46;1798238301&#46;41ef19c5\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T05:00Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;97bbce17&#46;1798238301&#46;16b8d350\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T05:10Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;abbbce17&#46;1798238301&#46;41ef1bca\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T05:15Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;97bbce17&#46;1798238301&#46;16b8d3e8\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T05:20Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;abbbce17&#46;1798238323&#46;41efcd0d\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T05:30Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;97bbce17&#46;1798238323&#46;16b9cd2c\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T05:35Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;97bbce17&#46;1798238323&#46;16b9cdeb\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T05:25Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;abbbce17&#46;1798238323&#46;41efce43\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T05:50Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-15T05:40Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-15T05:55Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-15T05:45Z: errore https://radar-api.protezionecivile.it: https://radar-api.protezionecivile.it/downloadProduct: HTTP 503: b'<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>\nAn error occurred while processing your request.<p>\nReference&#32;&#35;30&#46;97bbce17&#46;1798238345&#46;16babfe9\n<P>https&#58;&#47;&#47;errors&#46;edges'
+  SRI 2026-12-15T06:00Z: errore HTTP Error 403: Forbidden
+SRI: ultimo 2026-12-15T06:00Z, periodo 5 min, ne chiedo 25 ogni 5 min
+  SRI 2026-12-15T04:00Z: mancante
+  SRI 2026-12-15T04:05Z: mancante
+  SRI 2026-12-15T04:10Z: mancante
+  SRI 2026-12-15T04:15Z: mancante
+  SRI 2026-12-15T04:20Z: mancante
+  SRI 2026-12-15T04:25Z: mancante
+  SRI 2026-12-15T04:30Z: mancante
+  SRI 2026-12-15T04:35Z: mancante
+  SRI 2026-12-15T04:40Z: mancante
+  SRI 2026-12-15T04:45Z: mancante
+  SRI 2026-12-15T04:50Z: mancante
+  SRI 2026-12-15T04:55Z: mancante
+  SRI 2026-12-15T05:00Z: mancante
+  SRI 2026-12-15T05:05Z: mancante
+  SRI 2026-12-15T05:10Z: mancante
+  SRI 2026-12-15T05:15Z: mancante
+  SRI 2026-12-15T05:20Z: mancante
+  SRI 2026-12-15T05:25Z: mancante
+  SRI 2026-12-15T05:30Z: mancante
+  SRI 2026-12-15T05:35Z: mancante
+  SRI 2026-12-15T05:40Z: mancante
+  SRI 2026-12-15T05:45Z: mancante
+  SRI 2026-12-15T05:50Z: mancante
+  SRI 2026-12-15T05:55Z: mancante
+  SRI 2026-12-15T06:00Z: mancante
+ERRORE radar: nessun file SRI scaricato

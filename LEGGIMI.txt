@@ -1,0 +1,1 @@
+Giro fallito: 2026-12-25T22:39Z, https://github.com/eremite1/nowcasting-nerola/actions/runs/51818088408
