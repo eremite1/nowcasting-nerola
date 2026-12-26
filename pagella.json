@@ -1,6 +1,6 @@
 {
- "aggiornata": "2026-12-26T11:30Z",
- "nuovi_confronti": 3,
+ "aggiornata": "2026-12-26T11:40Z",
+ "nuovi_confronti": 4,
  "periodi": {
   "7": {
    "30": {
@@ -19,36 +19,36 @@
     "1": {
      "nowcast": 18,
      "persistenza": 17,
-     "casi": 610
+     "casi": 608
     },
     "5": {
      "nowcast": 6,
      "persistenza": 7,
-     "casi": 528
+     "casi": 526
     }
    },
    "120": {
     "1": {
      "nowcast": 12,
      "persistenza": 12,
-     "casi": 596
+     "casi": 594
     },
     "5": {
      "nowcast": 3,
      "persistenza": 4,
-     "casi": 523
+     "casi": 521
     }
    },
    "180": {
     "1": {
      "nowcast": 10,
      "persistenza": 11,
-     "casi": 581
+     "casi": 579
     },
     "5": {
      "nowcast": 2,
      "persistenza": 3,
-     "casi": 506
+     "casi": 504
     }
    }
   },
@@ -57,48 +57,48 @@
     "1": {
      "nowcast": 30,
      "persistenza": 23,
-     "casi": 1721
+     "casi": 1720
     },
     "5": {
      "nowcast": 16,
      "persistenza": 12,
-     "casi": 1292
+     "casi": 1291
     }
    },
    "60": {
     "1": {
      "nowcast": 17,
      "persistenza": 15,
-     "casi": 1731
+     "casi": 1730
     },
     "5": {
      "nowcast": 7,
      "persistenza": 7,
-     "casi": 1282
+     "casi": 1281
     }
    },
    "120": {
     "1": {
      "nowcast": 9,
      "persistenza": 9,
-     "casi": 1730
+     "casi": 1729
     },
     "5": {
      "nowcast": 3,
      "persistenza": 3,
-     "casi": 1294
+     "casi": 1293
     }
    },
    "180": {
     "1": {
      "nowcast": 8,
      "persistenza": 7,
-     "casi": 1718
+     "casi": 1717
     },
     "5": {
      "nowcast": 2,
      "persistenza": 2,
-     "casi": 1251
+     "casi": 1250
     }
    }
   }
