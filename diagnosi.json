@@ -1,5 +1,5 @@
 {
- "ora_scarico": "2026-12-26T13:07:00Z",
+ "ora_scarico": "2026-12-26T13:17:01Z",
  "SRI": {
   "primo_file": {
    "proiezione": "Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0",
@@ -14,7 +14,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 5.434999942779541,
+   "massimo": 7.045000076293945,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -26,7 +26,7 @@
   ],
   "scaricati": 25,
   "chiesti": 25,
-  "ultimo": "2026-12-26T12:55Z",
+  "ultimo": "2026-12-26T13:05Z",
   "valori": [
    0.0,
    0.0,
@@ -92,7 +92,7 @@
   ],
   "scaricati": 7,
   "chiesti": 7,
-  "ultimo": "2026-12-26T13:00Z",
+  "ultimo": "2026-12-26T13:10Z",
   "valori": [
    0.0,
    0.0,
@@ -146,7 +146,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 3.615000009536743,
+   "massimo": 3.674999952316284,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -158,7 +158,7 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-26T13:00Z",
+  "ultimo": "2026-12-26T13:10Z",
   "valori": [
    0.0,
    0.0,
@@ -323,11 +323,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-26T13:00Z",
+  "ultimo": "2026-12-26T13:10Z",
   "valori": [
    -9999.0,
    -9998.0,
-   16.5
+   18.0
   ]
  },
  "CAPPI_2": {
@@ -344,7 +344,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 33.0,
+   "massimo": 32.0,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -356,11 +356,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-26T12:55Z",
+  "ultimo": "2026-12-26T13:05Z",
   "valori": [
    -9999.0,
    -9998.0,
-   3.0
+   11.0
   ]
  },
  "CAPPI_5": {
@@ -377,7 +377,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 30.5,
+   "massimo": 29.5,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -389,12 +389,12 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2026-12-26T12:55Z",
+  "ultimo": "2026-12-26T13:05Z",
   "valori": [
    -9999.0,
    -9998.0,
    -9998.0
   ]
  },
- "secondi": 45.5
+ "secondi": 38.5
 }
