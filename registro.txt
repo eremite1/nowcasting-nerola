@@ -1,19 +1,19 @@
-=== giro delle 13:47 UTC ===
-SRI: ultimo 2026-12-26T13:35Z, periodo 5 min, ne chiedo 25 ogni 5 min
+=== giro delle 13:57 UTC ===
+SRI: ultimo 2026-12-26T13:45Z, periodo 5 min, ne chiedo 25 ogni 5 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
   SRI: 25 su 25, ritaglio (750, 779), valori [0.0, 0.0, 5.674999713897705]
 IR_108: ultimo 2026-12-21T23:30Z, periodo 5 min, ne chiedo 31 ogni 5 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
   IR_108: 31 su 31, ritaglio (410, 415), valori [-9999.0, -5.0, 14.5]
-POH: ultimo 2026-12-26T13:40Z, periodo 5 min, ne chiedo 7 ogni 10 min
+POH: ultimo 2026-12-26T13:50Z, periodo 5 min, ne chiedo 7 ogni 10 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
-  POH: 7 su 7, ritaglio (410, 415), valori [0.0, 0.0, 1.0]
+  POH: 7 su 7, ritaglio (410, 415), valori [0.0, 0.0, 0.0]
 TEMP: ultimo 2026-12-26T13:00Z, periodo 60 min, ne chiedo 1 ogni 60 min
   griglia: geografica (lon/lat), [576, 631], passo [0.019983009747110096, 0.019983009747110096], nodata None
   TEMP: 1 su 1, ritaglio (186, 246), valori [-8.420693397521973, 0.0, 20.1709041595459]
-SRT1: ultimo 2026-12-26T13:40Z, periodo 5 min, ne chiedo 1 ogni 60 min
+SRT1: ultimo 2026-12-26T13:50Z, periodo 5 min, ne chiedo 1 ogni 60 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
-  SRT1: 1 su 1, ritaglio (410, 415), valori [0.0, 0.0, 0.8849999904632568]
+  SRT1: 1 su 1, ritaglio (410, 415), valori [0.0, 0.0, 0.20499999821186066]
 CUM3: ultimo 2026-12-26T13:30Z, periodo 30 min, ne chiedo 1 ogni 60 min
   griglia: geografica (lon/lat), [1233, 1341], passo [0.01, 0.01], nodata -9999.0
   CUM3: 1 su 1, ritaglio (366, 486), valori [0.0, 0.0, 5.640606880187988]
@@ -26,19 +26,19 @@ CUM12: ultimo 2026-12-26T13:30Z, periodo 30 min, ne chiedo 1 ogni 60 min
 CUM24: ultimo 2026-12-26T13:30Z, periodo 30 min, ne chiedo 1 ogni 60 min
   griglia: geografica (lon/lat), [1233, 1341], passo [0.01, 0.01], nodata -9999.0
   CUM24: 1 su 1, ritaglio (366, 486), valori [0.0, 0.0, 22.89795684814453]
-VMI: ultimo 2026-12-26T13:40Z, periodo 5 min, ne chiedo 1 ogni 5 min
+VMI: ultimo 2026-12-26T13:50Z, periodo 5 min, ne chiedo 1 ogni 5 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
-  VMI: 1 su 1, ritaglio (410, 415), valori [-9999.0, -9998.0, 14.5]
-CAPPI_2: ultimo 2026-12-26T13:35Z, periodo 5 min, ne chiedo 1 ogni 5 min
+  VMI: 1 su 1, ritaglio (410, 415), valori [-9999.0, -9998.0, 11.0]
+CAPPI_2: ultimo 2026-12-26T13:45Z, periodo 5 min, ne chiedo 1 ogni 5 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
-  CAPPI_2: 1 su 1, ritaglio (410, 415), valori [-9999.0, -9998.0, 12.5]
-CAPPI_5: ultimo 2026-12-26T13:35Z, periodo 5 min, ne chiedo 1 ogni 5 min
+  CAPPI_2: 1 su 1, ritaglio (410, 415), valori [-9999.0, -9998.0, 11.5]
+CAPPI_5: ultimo 2026-12-26T13:45Z, periodo 5 min, ne chiedo 1 ogni 5 min
   griglia: Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0, [1400, 1200], passo [1000.0, 1000.0], nodata None
-  CAPPI_5: 1 su 1, ritaglio (410, 415), valori [-9999.0, -9998.0, 11.0]
-fatto in 39.5 s
+  CAPPI_5: 1 su 1, ritaglio (410, 415), valori [-9999.0, -9998.0, -9998.0]
+fatto in 39.1 s
 WRF: corsa 2026-12-26 06 UTC, da 26 06:30 a 29 05:30 UTC
 {
- "t0": "2026-12-26T13:35Z",
+ "t0": "2026-12-26T13:45Z",
  "scatti_per_il_movimento": 4,
  "metodo": "due scale + WRF corretto punto per punto",
  "movimento": {
@@ -115,31 +115,29 @@ WRF: corsa 2026-12-26 06 UTC, da 26 06:30 a 29 05:30 UTC
   "wrf_totale"
  ]
 }
-confronti nuovi: 4, righe nello storico: 32581, file in archivio: 22
+confronti nuovi: 5, righe nello storico: 32586, file in archivio: 22
 Lazio: 860x845 px, radar 25, previsione 36
 Sabina: 860x863 px, radar 25, previsione 36
 Italia: 900x1040 px, radar 25, previsione 0
-  geo 2026-12-26T13:20Z: non scaricato (HTTP Error 502: Bad Gateway)
-  ir 2026-12-26T13:30Z: non scaricato (HTTP Error 503: Service Unavailable)
-ultime immagini EUMETView: {'ir': '2026-12-26T13:30Z', 'vis': '2026-12-26T13:30Z', 'geo': '2026-12-26T13:20Z', 'lampi': '2026-12-26T13:35Z', 'largo': '2026-12-26T13:30Z', 'it_ir': '2026-12-26T13:30Z', 'it_vis': '2026-12-26T13:30Z', 'it_geo': '2026-12-26T13:20Z', 'it_lampi': '2026-12-26T13:35Z'}
-immagini da scaricare: 9
-scaricate 7 su 9 in 83 s
+ultime immagini EUMETView: {'ir': '2026-12-26T13:40Z', 'vis': '2026-12-26T13:40Z', 'geo': '2026-12-26T13:30Z', 'lampi': '2026-12-26T13:45Z', 'largo': '2026-12-26T13:40Z', 'it_ir': '2026-12-26T13:40Z', 'it_vis': '2026-12-26T13:40Z', 'it_geo': '2026-12-26T13:30Z', 'it_lampi': '2026-12-26T13:45Z'}
+immagini da scaricare: 11
+scaricate 11 su 11 in 31 s
 taratura infrarosso: {'fonte': 'taratura precedente (nessuna coppia di immagini dello stesso istante)'}
-Lazio: satellite 14 istanti, disegnati ora 1
-Sabina: satellite 14 istanti, disegnati ora 1
+Lazio: satellite 15 istanti, disegnati ora 3
+Sabina: satellite 15 istanti, disegnati ora 3
 Italia: satellite 15 istanti, disegnati ora 2
-previsione nubi: {'ultimo_satellite': '2026-12-26T13:20Z', 'velocita_kmh': 3.8, 'direzione': 335, 'correlazione_30min': 0.952, 'vita_media_min': 480, 'wrf': {'usato': True, 'abilita': 0.57, 'nuvolosita_wrf': 0.03, 'nuvolosita_satellite': 0.05, 'spostamento_medio_km': None, 'correlazione_prima': 0.572, 'correlazione_dopo': 0.572}, 'peso_evoluzione_wrf': 1.0, 'modalita': 'wrf_totale', 'evoluzione': {'passi_con_wrf': 37, 'passi_senza_wrf': 0}, 'zona_grande': {'usata': True, 'passo_km': 1.68, 'velocita_kmh': 8.0, 'direzione': 353}}
-gara nubi: 0 confronti nuovi
-Nerola: {'pioggia': 'Nessuna pioggia prevista a Nerola nelle prossime 6 ore', 'livello_pioggia': 'no', 'fulmini': 'Nessun fulmine negli ultimi 30 minuti', 'livello_fulmini': 'no', 'cielo': "Cielo sereno, nuvoloso tra un paio d'ore", 'copertura': 0.0, 'cape': 0, 'quota_neve': 1350, 'tipo_10min': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'pioggia_10min': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'nubi_10min': [0.0, 0.0, 0.0, 0.01, 0.03, 0.1, 0.04, 0.03, 0.06, 0.06, 0.07, 0.17, 0.55, 0.57, 0.19, 0.01, 0.01, 0.01, 0.03, 0.06, 0.11, 0.17, 0.27, 0.44, 0.49, 0.51, 0.41, 0.34, 0.3, 0.28, 0.31, 0.32, 0.35, 0.35, 0.34, 0.33, 0.32]}
-gara: 13:50
-gara pioggia: 6 confronti nuovi, metodi archiviati 16, in testa (7 giorni): Quella sul radar 34.7%, Il migliore a ogni scadenza 34.7%, Dal radar al WRF in 3 ore 34.4%
+previsione nubi: {'ultimo_satellite': '2026-12-26T13:40Z', 'velocita_kmh': 2.1, 'direzione': 308, 'correlazione_30min': 0.959, 'vita_media_min': 480, 'wrf': {'usato': True, 'abilita': 0.56, 'nuvolosita_wrf': 0.02, 'nuvolosita_satellite': 0.05, 'spostamento_medio_km': 16.7, 'correlazione_prima': 0.548, 'correlazione_dopo': 0.581}, 'peso_evoluzione_wrf': 1.0, 'modalita': 'wrf_totale', 'evoluzione': {'passi_con_wrf': 36, 'passi_senza_wrf': 0}, 'zona_grande': {'usata': True, 'passo_km': 1.68, 'velocita_kmh': 6.0, 'direzione': 339}}
+gara nubi: 12 confronti nuovi
+Nerola: {'pioggia': 'Nessuna pioggia prevista a Nerola nelle prossime 6 ore', 'livello_pioggia': 'no', 'fulmini': 'Nessun fulmine negli ultimi 30 minuti', 'livello_fulmini': 'no', 'cielo': 'Cielo sereno', 'copertura': 0.0, 'cape': 0, 'quota_neve': 1350, 'tipo_10min': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'pioggia_10min': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'nubi_10min': [0.0, 0.0, 0.0, 0.0, 0.01, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.06, 0.13, 0.19, 0.15, 0.09, 0.07, 0.06, 0.06, 0.06, 0.07, 0.08, 0.09, 0.1, 0.12, 0.15, 0.19, 0.25, 0.27, 0.26, 0.24, 0.21, 0.18, 0.14, 0.14]}
+gara: 13:59
+gara pioggia: 10 confronti nuovi, metodi archiviati 16, in testa (7 giorni): Quella sul radar 34.7%, Il migliore a ogni scadenza 34.7%, Dal radar al WRF in 3 ore 34.4%
 pubblicato: {"chiave": "per_scadenza", "nome": "Il migliore a ogni scadenza", "motivo": "il migliore a ogni scadenza: +120 min: Radar guidato tutto dal WRF 28% (contro 23%); +180 min: Dal radar al WRF in 3 ore 23% (contro 14%); +240 min: Solo WRF corretto 23% (contro 10%); +300 min: Solo WRF corretto 24% (contro 8%); +360 min: Solo WRF corretto 25% (contro 8%)", "per_scadenza": {"30": "Radar che evolve col WRF", "60": "Radar che evolve col WRF", "120": "Radar guidato tutto dal WRF", "180": "Dal radar al WRF in 3 ore", "240": "Solo WRF corretto", "300": "Solo WRF corretto", "360": "Solo WRF corretto"}}
 /home/runner/work/nowcasting-nerola/nowcasting-nerola/radar3d.py:48: RuntimeWarning: All-NaN slice encountered
   return np.nanmax(b, axis=(1, 3)) if modo == "max" else np.nanmean(b, axis=(1, 3))
-radar 3D: 10 quote su 10, 172x169 celle, 0 con eco, valori {'CAPPI_1': [6.0, 31.5], 'CAPPI_2': [-7.0, 31.5], 'CAPPI_3': [-6.5, 31.5], 'CAPPI_4': [2.0, 28.5], 'CAPPI_5': [-10.0, 24.5], 'CAPPI_6': [-9.0, 22.5], 'CAPPI_7': [-18.0, 19.0], 'CAPPI_8': [-12.5, 14.5], 'CAPPI_9': [-10.5, 15.5], 'CAPPI_10': [-3.5, 16.0]}
+radar 3D: 10 quote su 10, 172x169 celle, 0 con eco, valori {'CAPPI_1': [-5.0, 29.5], 'CAPPI_2': [-7.5, 29.5], 'CAPPI_3': [-4.0, 31.0], 'CAPPI_4': [-13.0, 32.5], 'CAPPI_5': [-8.5, 32.5], 'CAPPI_6': [-10.0, 26.5], 'CAPPI_7': [-18.0, 24.5], 'CAPPI_8': [-14.0, 20.5], 'CAPPI_9': [-11.0, 14.0], 'CAPPI_10': [-10.5, 12.5]}
 radar nei punti: 0 ore nuove, 36288 righe, 192 punti
 radar orario sulla griglia comune: 189 ore
 WRF nei punti: corsa 2026-12-26T06:00Z, 13824 righe
-stazione: {'ora': '2026-12-26T13:45Z', 'temperatura': 13.0, 'umidita': 38.0, 'intensita': 0.0, 'pioggia_oggi': 0.0, 'aggiornata': True}
+stazione: {'ora': '2026-12-26T13:55Z', 'temperatura': 12.6, 'umidita': 40.0, 'intensita': 0.0, 'pioggia_oggi': 0.0, 'aggiornata': True}
 nessuna allerta da mandare
-=== giro finito alle 13:50:20 UTC ===
+=== giro finito alle 13:59:29 UTC ===
