@@ -210,6 +210,8 @@
     #sez-radar .comandi-visore { order: 5; margin-top: 12px; }
     #sez-radar .legende { order: 6; }
   }
+.avviso-fermo{margin:.5rem 0;padding:.6rem .8rem;border-radius:10px;background:#fff1d6;color:#7a4300;border:1px solid #f0c27a;font-size:.92rem;line-height:1.4}
+@media (prefers-color-scheme:dark){.avviso-fermo{background:#3d2a0c;color:#ffd08a;border-color:#7a5a20}}
 </style>
 </head>
 <body>
@@ -1221,6 +1223,14 @@
     if (pn.wrf && pn.wrf.usato) r.push(["WRF oggi (nubi)", Math.round(100 * pn.wrf.abilita) + "% di affidabilità"]);
     $("situazione").innerHTML = r.map((x) => "<dt>" + x[0] + "</dt><dd>" + x[1] + "</dd>").join("");
     $("aggiornato").textContent = "aggiornato alle " + ora(data(S.radar.aggiornato)) + " · ogni 10 minuti";
+    // (28/12/2026) se il radar della Protezione Civile si ferma, lo diciamo chiaramente invece di mostrare
+    // immagini vecchie come se fossero di adesso
+    const ritardo = (Date.now() - data(S.radar.t0).getTime()) / 60000;
+    let av = document.getElementById("avviso-fermo");
+    if (ritardo > 40) {
+      if (!av) { av = document.createElement("div"); av.id = "avviso-fermo"; av.className = "avviso-fermo"; $("aggiornato").insertAdjacentElement("afterend", av); }
+      av.innerHTML = "⚠️ <b>Il radar della Protezione Civile non pubblica dati nuovi dalle ore " + ora(data(S.radar.t0)) + "</b> (" + (ritardo >= 120 ? Math.round(ritardo / 60) + " ore fa" : Math.round(ritardo) + " minuti fa") + "). Le immagini e la previsione qui sotto sono ferme a quell'ora: riprenderanno da sole appena il servizio torna attivo.";
+    } else if (av) av.remove();
   }
   function pagella() {
     const T = $("pagella"), p = S.pagella && S.pagella.periodi && S.pagella.periodi["7"];
