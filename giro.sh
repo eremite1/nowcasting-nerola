@@ -11,17 +11,33 @@ rm -rf "$NUOVO" && mkdir -p "$NUOVO"
 REG="$NUOVO/registro.txt"
 echo "=== giro delle $(date -u +%H:%M) UTC ===" > "$REG"
 
-python "$QUI/scarica.py" --out "$DATI" >> "$REG" 2>&1
-
 WRF=()
 if [ -n "${WRF_FILE:-}" ] && [ -f "$WRF_FILE" ]; then WRF=(--wrf "$WRF_FILE"); fi
 PAG=(); [ -f "$PUB/pagella.json" ] && PAG=(--pagella "$PUB/pagella.json")
-python "$QUI/nowcast.py" --dati "$DATI" "${WRF[@]}" "${PAG[@]}" --precedente "$PUB" --out "$DATI/nowcast.pkl" >> "$REG" 2>&1
 
+# (28/12/2026) MODALITA' RIDOTTA: se il radar della Protezione Civile non risponde, il giro NON si ferma piu'.
+# Si tengono le immagini radar dell'ultimo giro riuscito e si aggiornano comunque satellite, fulmini e stazione.
+BUONI="${BUONI:-$HOME/nowcast_ultimo_buono}"
+RADAR_OK=1
+if python "$QUI/scarica.py" --out "$DATI" >> "$REG" 2>&1 \
+   && python "$QUI/nowcast.py" --dati "$DATI" "${WRF[@]}" "${PAG[@]}" --precedente "$PUB" --out "$DATI/nowcast.pkl" >> "$REG" 2>&1; then
+  mkdir -p "$BUONI" && cp "$DATI"/*.pkl "$BUONI/" 2>/dev/null || true
+else
+  RADAR_OK=0
+  echo "RADAR FERMO: modalita' ridotta (radar dell'ultimo giro riuscito, satellite e stazione aggiornati)" >> "$REG"
+  [ -f "$BUONI/radar.pkl" ] && [ -f "$BUONI/nowcast.pkl" ] || { echo "nessun radar precedente: giro impossibile" >> "$REG"; exit 1; }
+  for f in "$BUONI"/*.pkl; do [ -f "$DATI/$(basename "$f")" ] || cp "$f" "$DATI/"; done
+  cp "$BUONI/radar.pkl" "$BUONI/nowcast.pkl" "$DATI/"
+  # tutto quello che era pubblicato resta (tranne il registro, che e' di questo giro)
+  ( cd "$PUB" && tar --exclude=.git --exclude=registro.txt -cf - . ) | ( cd "$NUOVO" && tar -xf - )
+fi
+
+if [ "$RADAR_OK" = 1 ]; then
 python "$QUI/verifica.py" --dati "$DATI" --nowcast "$DATI/nowcast.pkl" --precedente "$PUB" --out "$NUOVO" >> "$REG" 2>&1 \
   || echo "ATTENZIONE: pagella non riuscita" >> "$REG"
 
 python "$QUI/disegna.py" --dati "$DATI" --nowcast "$DATI/nowcast.pkl" --sfondo "${SFONDO:-}" --wrf "${WRF_FILE:-}" --out "$NUOVO" >> "$REG" 2>&1
+fi
 
 # il satellite non deve mai bloccare il radar: se non riesce, si tengono le immagini del giro precedente
 if ! timeout 480 python "$QUI/satellite.py" --cache "${CACHE_SAT:-$DATI/cache_sat}" --dati "$DATI" --precedente "$PUB" \
@@ -34,6 +50,7 @@ if ! timeout 480 python "$QUI/satellite.py" --cache "${CACHE_SAT:-$DATI/cache_sa
   [ -f "$PUB/griglia.bin" ] && cp "$PUB/griglia.bin" "$NUOVO/" || true
 fi
 
+if [ "$RADAR_OK" = 1 ]; then
 # gara dei metodi: archivio delle previsioni di tutti i metodi, confronto con il radar vero, classifica (gara.json)
 python "$QUI/gara_giro.py" --dati "$DATI" --nowcast "$DATI/nowcast.pkl" --precedente "$PUB" --out "$NUOVO" >> "$REG" 2>&1 || {
   echo "ATTENZIONE: gara dei metodi non riuscita" >> "$REG"
@@ -50,9 +67,23 @@ python "$QUI/radar3d.py" --sfondo "${SFONDO:-}" --precedente "$PUB" --out "$NUOV
 python "$QUI/radar_punti.py" --precedente "$PUB" --out "$NUOVO" --wrf "${WRF_FILE:-}" >> "$REG" 2>&1 \
   || echo "ATTENZIONE: radar nei punti non aggiornato" >> "$REG"
 
+fi   # fine delle parti che servono solo col radar nuovo
+
 python "$QUI/stazione.py" --out "$NUOVO" >> "$REG" 2>&1 || true
 
-python "$QUI/notifiche.py" --nuovo "$NUOVO" --precedente "$PUB" >> "$REG" 2>&1 || echo "ATTENZIONE: notifiche non riuscite" >> "$REG"
+if [ "$RADAR_OK" = 1 ]; then
+  python "$QUI/notifiche.py" --nuovo "$NUOVO" --precedente "$PUB" >> "$REG" 2>&1 || echo "ATTENZIONE: notifiche non riuscite" >> "$REG"
+else
+  # segno nell'indice che il radar e' fermo (la pagina mostra l'avviso) e quando e' stato pubblicato questo giro
+  python - "$NUOVO/indice.json" <<'PYX' >> "$REG" 2>&1 || true
+import json, sys, datetime
+p = sys.argv[1]
+j = json.load(open(p))
+j["radar_fermo"] = True
+j["aggiornato_ridotto"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
+json.dump(j, open(p, "w"), ensure_ascii=False)
+PYX
+fi
 
 cp "$QUI/pagina/index.html" "$NUOVO/index.html"
 cp "$QUI/pagina/mappa.html" "$NUOVO/mappa.html"
