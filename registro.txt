@@ -1,0 +1,55 @@
+=== giro delle 18:47 UTC ===
+  SRI 2026-12-14T20:45Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T20:40Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T20:35Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T20:50Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T20:55Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T21:00Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T21:05Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T21:10Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T21:15Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T21:20Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T21:25Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T21:30Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T21:45Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T21:35Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T21:40Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T21:50Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T21:55Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T22:00Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T22:05Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T22:10Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T22:15Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T22:20Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T22:25Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T22:30Z: errore HTTP Error 403: Forbidden
+  SRI 2026-12-14T22:35Z: errore HTTP Error 403: Forbidden
+SRI: ultimo 2026-12-14T22:35Z, periodo 5 min, ne chiedo 25 ogni 5 min
+  SRI 2026-12-14T20:35Z: mancante
+  SRI 2026-12-14T20:40Z: mancante
+  SRI 2026-12-14T20:45Z: mancante
+  SRI 2026-12-14T20:50Z: mancante
+  SRI 2026-12-14T20:55Z: mancante
+  SRI 2026-12-14T21:00Z: mancante
+  SRI 2026-12-14T21:05Z: mancante
+  SRI 2026-12-14T21:10Z: mancante
+  SRI 2026-12-14T21:15Z: mancante
+  SRI 2026-12-14T21:20Z: mancante
+  SRI 2026-12-14T21:25Z: mancante
+  SRI 2026-12-14T21:30Z: mancante
+  SRI 2026-12-14T21:35Z: mancante
+  SRI 2026-12-14T21:40Z: mancante
+  SRI 2026-12-14T21:45Z: mancante
+  SRI 2026-12-14T21:50Z: mancante
+  SRI 2026-12-14T21:55Z: mancante
+  SRI 2026-12-14T22:00Z: mancante
+  SRI 2026-12-14T22:05Z: mancante
+  SRI 2026-12-14T22:10Z: mancante
+  SRI 2026-12-14T22:15Z: mancante
+  SRI 2026-12-14T22:20Z: mancante
+  SRI 2026-12-14T22:25Z: mancante
+  SRI 2026-12-14T22:30Z: mancante
+  SRI 2026-12-14T22:35Z: mancante
+ERRORE radar: nessun file SRI scaricato
+RADAR FERMO: modalita' ridotta (radar dell'ultimo giro riuscito, satellite e stazione aggiornati)
+nessun radar precedente: giro impossibile
