@@ -1,5 +1,5 @@
 {
- "ora_scarico": "2027-01-02T11:57:03Z",
+ "ora_scarico": "2027-01-02T12:07:03Z",
  "SRI": {
   "primo_file": {
    "proiezione": "Trasversa di Mercatore lon0=12.5 lat0=42.0 k0=1.0",
@@ -14,7 +14,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 37.904998779296875,
+   "massimo": 31.299999237060547,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -26,7 +26,7 @@
   ],
   "scaricati": 25,
   "chiesti": 25,
-  "ultimo": "2027-01-02T11:45Z",
+  "ultimo": "2027-01-02T11:55Z",
   "valori": [
    0.0,
    0.0,
@@ -92,7 +92,7 @@
   ],
   "scaricati": 7,
   "chiesti": 7,
-  "ultimo": "2027-01-02T11:50Z",
+  "ultimo": "2027-01-02T12:00Z",
   "valori": [
    0.0,
    0.0,
@@ -146,7 +146,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 31.309999465942383,
+   "massimo": 34.73999786376953,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -158,11 +158,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2027-01-02T11:50Z",
+  "ultimo": "2027-01-02T12:00Z",
   "valori": [
    0.0,
-   0.20999999344348907,
-   31.309999465942383
+   0.19999998807907104,
+   34.73999786376953
   ]
  },
  "CUM3": {
@@ -323,11 +323,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2027-01-02T11:50Z",
+  "ultimo": "2027-01-02T12:00Z",
   "valori": [
    -9999.0,
    -9998.0,
-   41.5
+   42.0
   ]
  },
  "CAPPI_2": {
@@ -344,7 +344,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 44.0,
+   "massimo": 44.5,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -356,11 +356,11 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2027-01-02T11:45Z",
+  "ultimo": "2027-01-02T11:55Z",
   "valori": [
    -9999.0,
    -9998.0,
-   39.0
+   42.0
   ]
  },
  "CAPPI_5": {
@@ -377,7 +377,7 @@
    ],
    "metadati": "",
    "minimo": -9999.0,
-   "massimo": 33.5,
+   "massimo": 36.0,
    "validi": 1.0
   },
   "periodo_min": 5,
@@ -389,12 +389,12 @@
   ],
   "scaricati": 1,
   "chiesti": 1,
-  "ultimo": "2027-01-02T11:45Z",
+  "ultimo": "2027-01-02T11:55Z",
   "valori": [
    -9999.0,
    -9998.0,
-   31.5
+   33.0
   ]
  },
- "secondi": 64.5
+ "secondi": 74.5
 }
